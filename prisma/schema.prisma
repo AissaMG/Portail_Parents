@@ -1,0 +1,55 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Student {
+  id            String   @id @default(uuid())
+  matricule     String   @unique
+  firstName     String
+  lastName      String
+  class         String
+  schoolYear    String
+  photoUrl      String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  
+  grades        Grade[]
+  reportCards   ReportCard[]
+}
+
+model Grade {
+  id          String   @id @default(uuid())
+  studentId   String
+  subject     String
+  grade       Float
+  trimester   Int
+  coefficient Float    @default(1.0)
+  comment     String?
+  createdAt   DateTime @default(now())
+  
+  student     Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  
+  @@index([studentId])
+}
+
+model ReportCard {
+  id          String   @id @default(uuid())
+  studentId   String
+  trimester   Int
+  average     Float
+  pdfUrl      String?
+  observations String?
+  createdAt   DateTime @default(now())
+  
+  student     Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  
+  @@index([studentId])
+}
