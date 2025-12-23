@@ -27,7 +27,7 @@ export default function GradesPage({ params }: { params: { matricule: string } }
 
   // Calculate average per subject
   const subjectAverages = Object.entries(gradesBySubject).map(([subject, grades]) => {
-    const avg = grades.reduce((sum, g) => sum + g.value, 0) / grades.length
+    const avg = grades.reduce((sum, g) => sum + g.grade, 0) / grades.length
     return {
       subject,
       average: avg,
