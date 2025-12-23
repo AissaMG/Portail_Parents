@@ -1,6 +1,7 @@
 'use client'
 
 import AdminLayout from '@/components/admin/AdminLayout'
+import ProtectedRoute from '@/components/admin/ProtectedRoute'
 import { mockStudents, mockGrades, mockReportCards } from '@/lib/mockData'
 
 export default function AdminDashboard() {
@@ -22,7 +23,8 @@ export default function AdminDashboard() {
   ]
 
   return (
-    <AdminLayout>
+    <ProtectedRoute>
+      <AdminLayout>
       <div className="p-8">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Dashboard</h1>
@@ -101,5 +103,6 @@ export default function AdminDashboard() {
         </div>
       </div>
     </AdminLayout>
+    </ProtectedRoute>
   )
 }

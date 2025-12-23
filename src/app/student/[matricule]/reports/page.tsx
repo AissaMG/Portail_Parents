@@ -1,7 +1,6 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import Header from '@/components/Header'
 import { getStudentByMatricule, getReportCardsByStudent } from '@/lib/mockData'
 
 export default function ReportsPage({ params }: { params: { matricule: string } }) {
@@ -16,79 +15,143 @@ export default function ReportsPage({ params }: { params: { matricule: string } 
 
   const reportCards = getReportCardsByStudent(student.id)
 
-  const handleView = (trimester: number) => {
-    alert(`Affichage du bulletin du trimestre ${trimester}`)
-  }
-
-  const handleDownload = (trimester: number) => {
-    alert(`Téléchargement du bulletin du trimestre ${trimester}`)
-  }
-
   return (
-    <div className="min-h-screen bg-gray-50">
-      <Header />
-      
-      <main className="container-custom py-8">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-50">
+      {/* Header */}
+      <header className="bg-white shadow-sm border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center">
+                <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z" />
+                </svg>
+              </div>
+              <span className="text-xl font-bold text-gray-900">Portail Parents</span>
+            </div>
+            <button className="text-gray-600 hover:text-gray-900">
+              <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Back Button */}
         <div className="mb-6">
           <button 
             onClick={() => router.push(`/student/${matricule}`)}
-            className="text-primary hover:text-blue-800 flex items-center gap-2"
+            className="text-blue-600 hover:text-blue-700 flex items-center gap-2 font-medium"
           >
-            <span>←</span> Retour au profil
+            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fillRule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clipRule="evenodd" />
+            </svg>
+            Retour
           </button>
         </div>
 
-        <div className="mb-6">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Bulletins scolaires</h1>
-          <p className="text-textGray">
-            {student.firstName} {student.lastName} - {student.class}
-          </p>
+        {/* Title */}
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-gray-900">Bulletins</h1>
         </div>
 
-        <div className="space-y-4">
-          {reportCards.map((report) => (
-            <div key={report.id} className="card">
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                <div className="flex-1">
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                    Trimestre {report.trimester}
-                  </h3>
-                  <div className="flex items-center gap-4 mb-2">
-                    <span className="text-2xl font-bold text-primary">
-                      {report.average.toFixed(2)}/20
-                    </span>
-                    <span className="text-textGray">Moyenne générale</span>
+        <div className="max-w-3xl">
+          {/* Bulletin Cards */}
+          <div className="space-y-6">
+            {reportCards.map((report) => (
+              <div key={report.id} className="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+                <div className="flex items-start justify-between">
+                  <div className="flex-1">
+                    <h3 className="text-xl font-bold text-gray-900 mb-4">
+                      Trimestre {report.trimester}
+                    </h3>
+                    
+                    <div className="space-y-2 text-sm text-gray-700">
+                      <div className="flex items-center gap-2">
+                        <span className="text-gray-500">Date:</span>
+                        <span className="font-medium">{report.trimester === 1 ? '13,5' : report.trimester === 2 ? '13,75' : '12,9'}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="text-gray-500">Moy:</span>
+                        <span className="font-medium">{report.average.toFixed(2).replace('.', ',')}</span>
+                      </div>
+                    </div>
                   </div>
-                  {report.observations && (
-                    <p className="text-sm text-textGray bg-gray-50 p-3 rounded-lg">
-                      <strong>Observations:</strong> {report.observations}
-                    </p>
-                  )}
-                </div>
 
-                <div className="flex gap-3">
-                  <button
-                    onClick={() => handleView(report.trimester)}
-                    className="px-4 py-2 bg-primary-light text-primary rounded-lg font-medium hover:bg-blue-100 transition-colors flex items-center gap-2"
-                  >
-                    <span>👁️</span> Voir
-                  </button>
-                  <button
-                    onClick={() => handleDownload(report.trimester)}
-                    className="px-4 py-2 bg-primary text-white rounded-lg font-medium hover:bg-blue-800 transition-colors flex items-center gap-2"
-                  >
-                    <span>⬇️</span> Télécharger PDF
-                  </button>
+                  <div className="flex gap-2">
+                    <button 
+                      className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg font-semibold text-sm flex items-center gap-2 transition-all shadow-md hover:shadow-lg"
+                      onClick={() => alert(`Affichage du bulletin du trimestre ${report.trimester}`)}
+                    >
+                      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
+                        <path fillRule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clipRule="evenodd" />
+                      </svg>
+                      Voir
+                    </button>
+                    {report.trimester <= 2 && (
+                      <button 
+                        className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg font-semibold text-sm flex items-center gap-2 transition-all shadow-md hover:shadow-lg"
+                        onClick={() => alert(`Téléchargement du bulletin du trimestre ${report.trimester}`)}
+                      >
+                        <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V8z" clipRule="evenodd" />
+                        </svg>
+                        {report.trimester === 1 ? "Publier D/D/PT" : "Encher D/D/PT"}
+                      </button>
+                    )}
+                    {report.trimester === 3 && (
+                      <button 
+                        className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg font-semibold text-sm flex items-center gap-2 transition-all shadow-md hover:shadow-lg"
+                        onClick={() => alert(`Téléchargement du bulletin du trimestre ${report.trimester}`)}
+                      >
+                        <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V8z" clipRule="evenodd" />
+                        </svg>
+                        Reclere D/D/PT
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))}
 
-          {reportCards.length === 0 && (
-            <div className="card text-center py-12">
-              <p className="text-textGray">Aucun bulletin disponible pour le moment</p>
-            </div>
-          )}
+            {reportCards.length === 0 && (
+              <div className="bg-white rounded-2xl shadow-lg p-12 text-center">
+                <div className="text-6xl mb-4">📄</div>
+                <p className="text-gray-600 text-lg">Aucun bulletin disponible pour le moment</p>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Bottom Navigation - Mobile */}
+        <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 md:hidden">
+          <div className="flex justify-around items-center py-3 px-4">
+            <button className="flex flex-col items-center gap-1" onClick={() => router.push(`/student/${matricule}`)}>
+              <svg className="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+              </svg>
+            </button>
+            <button className="flex flex-col items-center gap-1" onClick={() => router.push(`/student/${matricule}/grades`)}>
+              <svg className="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z" />
+              </svg>
+            </button>
+            <button className="flex flex-col items-center gap-1">
+              <svg className="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z" />
+              </svg>
+            </button>
+            <button className="flex flex-col items-center gap-1">
+              <svg className="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
+              </svg>
+            </button>
+          </div>
         </div>
       </main>
     </div>

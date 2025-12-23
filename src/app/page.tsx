@@ -4,229 +4,98 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 
 export default function Home() {
-  const [mode, setMode] = useState<'choose' | 'parent' | 'admin'>('choose')
   const [matricule, setMatricule] = useState('')
-  const [password, setPassword] = useState('')
-  const [error, setError] = useState('')
   const router = useRouter()
 
-  const handleParentSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    setError('')
-
-    if (!matricule.trim()) {
-      setError('Veuillez entrer un numéro de matricule')
-      return
-    }
-
-    router.push(`/student/${matricule}`)
-  }
-
-  const handleAdminSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    setError('')
-
-    if (password === 'admin2024') {
-      sessionStorage.setItem('adminAuth', 'true')
-      router.push('/admin/dashboard')
-    } else {
-      setError('Mot de passe incorrect')
+    if (matricule.trim()) {
+      router.push(`/student/${matricule}`)
     }
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-600 via-blue-700 to-blue-900 flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <div className="text-6xl mb-4">🎓</div>
-          <h1 className="text-4xl font-bold text-white mb-2">
-            Portail Scolaire
-          </h1>
-          <p className="text-blue-100">
-            Gestion et consultation des résultats
-          </p>
+    <div className="min-h-screen relative overflow-hidden">
+      {/* Background avec dégradé bleu */}
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-400 via-blue-500 to-blue-700">
+        {/* Pattern décoratif - Éléments géométriques */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-20 left-10 w-32 h-32 border-4 border-white rounded-xl transform rotate-12"></div>
+          <div className="absolute top-40 left-40 w-24 h-24 border-4 border-white rounded-xl transform -rotate-6"></div>
+          <div className="absolute bottom-32 left-20 w-20 h-20 border-4 border-white rounded-xl transform rotate-45"></div>
+          <div className="absolute top-60 right-32 w-28 h-28 border-4 border-white rounded-xl transform -rotate-12"></div>
+          <div className="absolute bottom-20 right-20 w-24 h-24 border-4 border-white rounded-xl transform rotate-12"></div>
         </div>
+      </div>
 
-        {/* Main Card */}
-        <div className="card">
-          {mode === 'choose' && (
-            <>
-              <div className="text-center mb-6">
-                <h2 className="text-2xl font-bold text-gray-900 mb-2">
-                  Bienvenue
-                </h2>
-                <p className="text-textGray">
-                  Choisissez votre mode de connexion
-                </p>
-              </div>
+      {/* Bouton Accès Admin en haut à droite */}
+      <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20">
+        <button
+          onClick={() => router.push('/admin/login')}
+          className="bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white font-semibold py-2 px-4 sm:py-3 sm:px-6 rounded-lg transition-all border border-white/40 flex items-center gap-2 shadow-lg"
+        >
+          <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+            <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-6-3a2 2 0 11-4 0 2 2 0 014 0zm-2 4a5 5 0 00-4.546 2.916A5.986 5.986 0 0010 16a5.986 5.986 0 004.546-2.084A5 5 0 0010 11z" clipRule="evenodd" />
+          </svg>
+          <span className="hidden sm:inline">Accès Admin</span>
+          <span className="sm:hidden">Admin</span>
+        </button>
+      </div>
 
-              <div className="space-y-4">
-                {/* Parent Button */}
-                <button
-                  onClick={() => setMode('parent')}
-                  className="w-full p-6 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-xl hover:from-blue-600 hover:to-blue-700 transition-all shadow-lg hover:shadow-xl group"
+      {/* Contenu principal centré */}
+      <div className="relative z-10 min-h-screen flex items-center justify-center px-4 py-8">
+        <div className="w-full max-w-2xl mx-auto text-center">
+          
+          {/* Titre principal */}
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-8 sm:mb-12">
+            Consultez les résultats<br />
+            scolaires de votre enfant
+          </h1>
+
+          {/* Carte formulaire blanche */}
+          <div className="bg-white rounded-2xl shadow-2xl p-6 sm:p-8 max-w-xl mx-auto">
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <label 
+                  htmlFor="matricule" 
+                  className="block text-sm font-semibold text-gray-700 mb-3 text-left"
                 >
-                  <div className="flex items-center gap-4">
-                    <div className="text-4xl">👨‍👩‍👧‍👦</div>
-                    <div className="text-left">
-                      <h3 className="text-xl font-bold mb-1">Espace Parent</h3>
-                      <p className="text-sm text-blue-100">
-                        Consulter les résultats de mon enfant
-                      </p>
-                    </div>
-                    <div className="ml-auto text-2xl group-hover:translate-x-1 transition-transform">
-                      →
-                    </div>
-                  </div>
-                </button>
-
-                {/* Admin Button */}
-                <button
-                  onClick={() => setMode('admin')}
-                  className="w-full p-6 bg-gradient-to-r from-gray-700 to-gray-800 text-white rounded-xl hover:from-gray-800 hover:to-gray-900 transition-all shadow-lg hover:shadow-xl group"
-                >
-                  <div className="flex items-center gap-4">
-                    <div className="text-4xl">🔐</div>
-                    <div className="text-left">
-                      <h3 className="text-xl font-bold mb-1">Espace Admin</h3>
-                      <p className="text-sm text-gray-300">
-                        Gestion des élèves et des notes
-                      </p>
-                    </div>
-                    <div className="ml-auto text-2xl group-hover:translate-x-1 transition-transform">
-                      →
-                    </div>
-                  </div>
-                </button>
-              </div>
-
-              {/* Security Notice */}
-              <div className="mt-6 text-center">
-                <p className="text-sm text-textGray flex items-center justify-center gap-2">
-                  <span>🔒</span>
-                  Accès sécurisé – données confidentielles
-                </p>
-              </div>
-            </>
-          )}
-
-          {mode === 'parent' && (
-            <>
-              <button
-                onClick={() => {
-                  setMode('choose')
-                  setError('')
-                  setMatricule('')
-                }}
-                className="text-primary hover:text-blue-800 flex items-center gap-2 mb-6"
-              >
-                <span>←</span> Retour
-              </button>
-
-              <div className="text-center mb-6">
-                <div className="text-4xl mb-3">👨‍👩‍👧‍👦</div>
-                <h2 className="text-2xl font-bold text-gray-900 mb-2">
-                  Espace Parent
-                </h2>
-                <p className="text-textGray">
-                  Entrez le matricule de votre enfant
-                </p>
-              </div>
-
-              <form onSubmit={handleParentSubmit} className="space-y-6">
-                <div>
-                  <label htmlFor="matricule" className="block text-sm font-medium text-gray-700 mb-2">
-                    Numéro de matricule
-                  </label>
+                  Numéro de matricule
+                </label>
+                <div className="flex flex-col sm:flex-row gap-3">
                   <input
-                    type="text"
                     id="matricule"
+                    type="text"
                     value={matricule}
                     onChange={(e) => setMatricule(e.target.value)}
-                    placeholder="Ex: MAT2024001"
-                    className="input-field"
-                    autoFocus
+                    className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition text-gray-900 placeholder-gray-400 text-base"
+                    placeholder="Numéro de matricule"
+                    required
                   />
-                  {error && (
-                    <p className="mt-2 text-sm text-danger">{error}</p>
-                  )}
+                  <button
+                    type="submit"
+                    className="sm:w-auto w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-lg transition-all transform hover:scale-105 active:scale-95 shadow-md hover:shadow-lg whitespace-nowrap"
+                  >
+                    Consulter
+                  </button>
                 </div>
-
-                <button type="submit" className="btn-primary w-full">
-                  Consulter les résultats
-                </button>
-
-                {/* Demo Info */}
-                <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
-                  <p className="text-xs text-blue-800 text-center">
-                    <strong>Demo:</strong> MAT2024001 ou MAT2024002
-                  </p>
-                </div>
-              </form>
-            </>
-          )}
-
-          {mode === 'admin' && (
-            <>
-              <button
-                onClick={() => {
-                  setMode('choose')
-                  setError('')
-                  setPassword('')
-                }}
-                className="text-primary hover:text-blue-800 flex items-center gap-2 mb-6"
-              >
-                <span>←</span> Retour
-              </button>
-
-              <div className="text-center mb-6">
-                <div className="text-4xl mb-3">🔐</div>
-                <h2 className="text-2xl font-bold text-gray-900 mb-2">
-                  Espace Administrateur
-                </h2>
-                <p className="text-textGray">
-                  Connexion réservée aux administrateurs
-                </p>
               </div>
+            </form>
 
-              <form onSubmit={handleAdminSubmit} className="space-y-6">
-                <div>
-                  <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
-                    Mot de passe
-                  </label>
-                  <input
-                    type="password"
-                    id="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Entrez votre mot de passe"
-                    className="input-field"
-                    autoFocus
-                  />
-                  {error && (
-                    <p className="mt-2 text-sm text-danger">{error}</p>
-                  )}
-                </div>
+            <div className="mt-6 pt-5 border-t border-gray-200">
+              <p className="text-center text-sm text-gray-600 flex items-center justify-center gap-2">
+                <svg className="w-5 h-5 text-blue-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
+                </svg>
+                <span>Accès sécurisé - réservé aux parents</span>
+              </p>
+            </div>
+          </div>
 
-                <button type="submit" className="btn-primary w-full">
-                  Se connecter
-                </button>
-
-                {/* Demo Info */}
-                <div className="p-3 bg-yellow-50 rounded-lg border border-yellow-200">
-                  <p className="text-xs text-yellow-800 text-center">
-                    <strong>Demo:</strong> Mot de passe = admin2024
-                  </p>
-                </div>
-              </form>
-            </>
-          )}
-        </div>
-
-        {/* Footer */}
-        <div className="text-center mt-6 text-blue-100 text-sm">
-          <p>© 2024 Portail Scolaire - Tous droits réservés</p>
+          {/* Info demo en bas */}
+          <div className="mt-6 text-white/80 text-sm">
+            <p>💡 <span className="font-semibold">Demo:</span> Utilisez le matricule <span className="bg-white/20 px-2 py-1 rounded font-mono">MAT2024001</span></p>
+          </div>
         </div>
       </div>
     </div>
