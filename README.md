@@ -1,134 +1,64 @@
-# 🎓 Portail Parents - Application Web Progressive
+# 🎓 Portail Parents - Application Scolaire
 
-Application web moderne pour la consultation des résultats scolaires, conçue pour être utilisée sur desktop et installable sur mobile comme une PWA.
+> Application web moderne pour la consultation des résultats scolaires et la gestion administrative
 
-## ✨ Fonctionnalités
+## 📚 Documentation
 
-- 🔍 **Recherche par matricule** - Accès sécurisé avec numéro de matricule
-- 👤 **Profil élève** - Informations détaillées de l'élève
-- 📊 **Notes** - Consultation des notes par matière et trimestre
-- 📈 **Progression** - Visualisation graphique de l'évolution
-- 📄 **Bulletins** - Accès et téléchargement des bulletins PDF
-- 📱 **PWA** - Installation sur mobile (iPhone/Android)
+Toute la documentation du projet se trouve dans le dossier **`doc/`** :
 
-## 🎨 Design System
+| Fichier | Description |
+|---------|-------------|
+| **[doc/README.md](doc/README.md)** | Guide complet du projet |
+| **[doc/DOCUMENTATION_ADMIN.md](doc/DOCUMENTATION_ADMIN.md)** | 📖 Guide de l'interface administrateur |
+| **[doc/QUICK_START.md](doc/QUICK_START.md)** | 🚀 Démarrage rapide |
+| **[doc/ARCHITECTURE.md](doc/ARCHITECTURE.md)** | 🏗️ Architecture technique |
+| **[doc/START_HERE.md](doc/START_HERE.md)** | 👋 Par où commencer |
 
-### Couleurs
-- **Bleu principal**: `#1E40AF`
-- **Bleu clair**: `#EFF6FF`
-- **Gris texte**: `#6B7280`
-- **Vert succès**: `#16A34A`
-- **Rouge échec**: `#DC2626`
-
-### Police
-- **Inter** / Poppins
-
-## 🚀 Installation
+## ⚡ Démarrage rapide
 
 ```bash
-# Installer les dépendances
+# 1. Installer les dépendances
 npm install
 
-# Créer le fichier .env
-cp .env.example .env
-
-# Initialiser la base de données Prisma
-npx prisma generate
-npx prisma db push
-
-# Lancer le serveur de développement
+# 2. Lancer le serveur
 npm run dev
 ```
 
-Ouvrir [http://localhost:3000](http://localhost:3000) dans votre navigateur.
+Ouvrez http://localhost:3000
 
-## 📱 Tester la PWA
+## 🎯 Deux modes d'accès
 
-### Sur Desktop (Chrome/Edge)
-1. Ouvrir l'application en mode production (`npm run build && npm start`)
-2. Cliquer sur l'icône d'installation dans la barre d'adresse
+### 👨‍👩‍👧‍👦 Espace Parent
+- **Accès :** Entrez le matricule de l'élève
+- **Fonctionnalités :** Consulter notes, bulletins, progression
 
-### Sur iPhone
-1. Ouvrir dans Safari
-2. Appuyer sur le bouton de partage
-3. Sélectionner "Sur l'écran d'accueil"
+### 🔐 Espace Admin  
+- **Accès :** Mot de passe `admin2024`
+- **Fonctionnalités :** Gérer élèves, saisir notes, statistiques
 
-## 🧪 Données de test
+## 📖 Guide Admin
 
-L'application utilise des données mock pour la démonstration :
+Pour utiliser l'interface administrateur, consultez la **[Documentation Admin complète](doc/DOCUMENTATION_ADMIN.md)** qui contient :
 
-- **Matricule 1**: `MAT2024001` - Sophie Martin (3ème A)
-- **Matricule 2**: `MAT2024002` - Lucas Dubois (4ème B)
+- ✅ Guide d'accès et connexion
+- ✅ Liste complète des fonctionnalités
+- ✅ Tutoriels pas à pas
+- ✅ Architecture technique
+- ✅ Configuration base de données
+- ✅ Personnalisation
 
-## 📁 Structure du projet
-
-```
-portail-parents/
-├── src/
-│   ├── app/                    # Pages Next.js
-│   │   ├── page.tsx           # 01-Home-Search
-│   │   ├── student/
-│   │   │   └── [matricule]/
-│   │   │       ├── page.tsx   # 02-Student-Profile
-│   │   │       ├── grades/    # 03-Notes
-│   │   │       ├── progress/  # 04-Progression
-│   │   │       └── reports/   # 05-Bulletins
-│   │   ├── layout.tsx
-│   │   └── globals.css
-│   ├── components/            # Composants réutilisables
-│   │   ├── Header.tsx
-│   │   ├── StudentCard.tsx
-│   │   ├── ActionCard.tsx
-│   │   ├── GradeTable.tsx
-│   │   └── AverageCard.tsx
-│   └── lib/
-│       └── mockData.ts        # Données de démonstration
-├── prisma/
-│   └── schema.prisma          # Schéma de base de données
-├── public/                    # Assets statiques
-│   └── manifest.json          # Configuration PWA
-└── package.json
-```
-
-## 🗄️ Base de données (Prisma)
-
-Le schéma inclut:
-- **Student** - Informations élèves
-- **Grade** - Notes par matière
-- **ReportCard** - Bulletins trimestriels
-
-### Migrer vers une vraie base de données
-
-1. Modifier `DATABASE_URL` dans `.env`
-2. Exécuter `npx prisma db push`
-3. Remplacer `mockData.ts` par des appels Prisma
-
-## 🛠️ Technologies utilisées
+## 🛠️ Technologies
 
 - **Next.js 14** - Framework React
 - **TypeScript** - Typage statique
-- **Tailwind CSS** - Styles utilitaires
+- **Tailwind CSS** - Styles
 - **Prisma** - ORM base de données
-- **Recharts** - Graphiques
-- **next-pwa** - Configuration PWA
+- **PWA** - Application installable
 
-## 📐 Maquette Figma
+## 📞 Support
 
-L'application est conçue d'après une maquette Figma professionnelle avec:
-- Layout 1440x900 (Desktop)
-- Grille 12 colonnes
-- Design responsive Desktop → Mobile
-- 6 frames principaux
+Consultez la documentation dans le dossier **`doc/`** pour toute information.
 
-## 🎯 Prochaines étapes
+---
 
-- [ ] Authentification sécurisée
-- [ ] API backend réelle
-- [ ] Notifications push
-- [ ] Mode hors ligne
-- [ ] Export PDF des bulletins
-- [ ] Système de messagerie parent-professeur
-
-## 📝 License
-
-MIT
+**© 2024 Portail Scolaire - Tous droits réservés**
