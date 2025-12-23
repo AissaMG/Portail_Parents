@@ -18,20 +18,20 @@ export const mockStudents = [
 ]
 
 export const mockGrades = [
-  { id: '1', studentId: '1', subject: 'Mathématiques', grade: 15.5, trimester: 1, coefficient: 4 },
-  { id: '2', studentId: '1', subject: 'Français', grade: 14.0, trimester: 1, coefficient: 4 },
-  { id: '3', studentId: '1', subject: 'Anglais', grade: 16.5, trimester: 1, coefficient: 3 },
-  { id: '4', studentId: '1', subject: 'Histoire-Géo', grade: 13.0, trimester: 1, coefficient: 3 },
-  { id: '5', studentId: '1', subject: 'Sciences', grade: 15.0, trimester: 1, coefficient: 3 },
-  { id: '6', studentId: '1', subject: 'EPS', grade: 17.0, trimester: 1, coefficient: 2 },
-  { id: '7', studentId: '1', subject: 'Arts Plastiques', grade: 14.5, trimester: 1, coefficient: 1 },
+  { id: '1', studentId: '1', subject: 'Mathématiques', grade: 15.5, trimester: 1, coefficient: 4, comment: 'Bon travail' },
+  { id: '2', studentId: '1', subject: 'Français', grade: 14.0, trimester: 1, coefficient: 4, comment: 'Bien' },
+  { id: '3', studentId: '1', subject: 'Anglais', grade: 16.5, trimester: 1, coefficient: 3, comment: 'Très bien' },
+  { id: '4', studentId: '1', subject: 'Histoire-Géo', grade: 13.0, trimester: 1, coefficient: 3, comment: 'Peut mieux faire' },
+  { id: '5', studentId: '1', subject: 'Sciences', grade: 15.0, trimester: 1, coefficient: 3, comment: 'Bien' },
+  { id: '6', studentId: '1', subject: 'EPS', grade: 17.0, trimester: 1, coefficient: 2, comment: 'Excellent' },
+  { id: '7', studentId: '1', subject: 'Arts Plastiques', grade: 14.5, trimester: 1, coefficient: 1, comment: null },
   
-  { id: '8', studentId: '1', subject: 'Mathématiques', grade: 16.0, trimester: 2, coefficient: 4 },
-  { id: '9', studentId: '1', subject: 'Français', grade: 14.5, trimester: 2, coefficient: 4 },
-  { id: '10', studentId: '1', subject: 'Anglais', grade: 17.0, trimester: 2, coefficient: 3 },
+  { id: '8', studentId: '1', subject: 'Mathématiques', grade: 16.0, trimester: 2, coefficient: 4, comment: 'Progrès constant' },
+  { id: '9', studentId: '1', subject: 'Français', grade: 14.5, trimester: 2, coefficient: 4, comment: 'En amélioration' },
+  { id: '10', studentId: '1', subject: 'Anglais', grade: 17.0, trimester: 2, coefficient: 3, comment: 'Excellent niveau' },
   
-  { id: '11', studentId: '1', subject: 'Mathématiques', grade: 16.5, trimester: 3, coefficient: 4 },
-  { id: '12', studentId: '1', subject: 'Français', grade: 15.0, trimester: 3, coefficient: 4 },
+  { id: '11', studentId: '1', subject: 'Mathématiques', grade: 16.5, trimester: 3, coefficient: 4, comment: 'Très bon trimestre' },
+  { id: '12', studentId: '1', subject: 'Français', grade: 15.0, trimester: 3, coefficient: 4, comment: 'Continue ainsi' },
 ]
 
 export const mockReportCards = [
