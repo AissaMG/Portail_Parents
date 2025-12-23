@@ -78,7 +78,7 @@ export default function StudentProfile({ params }: { params: { matricule: string
 
               {/* Student Info */}
               <div className="text-center mb-6">
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">{student.name}</h3>
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">{student.firstName} {student.lastName}</h3>
                 <p className="text-lg text-gray-600 mb-4">{student.class}</p>
                 
                 <div className="space-y-3 text-left bg-gray-50 rounded-xl p-4">
