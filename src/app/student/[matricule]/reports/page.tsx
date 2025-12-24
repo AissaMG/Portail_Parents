@@ -63,7 +63,7 @@ export default function ReportsPage({ params }: { params: { matricule: string } 
           <div className="space-y-6">
             {reportCards.map((report) => (
               <div key={report.id} className="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow">
-                <div className="flex items-start justify-between">
+                <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
                   <div className="flex-1">
                     <h3 className="text-xl font-bold text-gray-900 mb-4">
                       Trimestre {report.trimester}
@@ -71,20 +71,20 @@ export default function ReportsPage({ params }: { params: { matricule: string } 
                     
                     <div className="space-y-2 text-sm text-gray-700">
                       <div className="flex items-center gap-2">
-                        <span className="text-gray-500">Date:</span>
-                        <span className="font-medium">{report.trimester === 1 ? '13,5' : report.trimester === 2 ? '13,75' : '12,9'}</span>
+                        <span className="text-gray-500">Moyenne:</span>
+                        <span className="font-semibold text-lg text-blue-600">{report.average.toFixed(2).replace('.', ',')} / 20</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-gray-500">Moy:</span>
-                        <span className="font-medium">{report.average.toFixed(2).replace('.', ',')}</span>
+                        <span className="text-gray-500">Année:</span>
+                        <span className="font-medium">2023 / 2024</span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2 w-full sm:w-auto">
                     <button 
-                      className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg font-semibold text-sm flex items-center gap-2 transition-all shadow-md hover:shadow-lg"
-                      onClick={() => alert(`Affichage du bulletin du trimestre ${report.trimester}`)}
+                      className="flex-1 sm:flex-none bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 transition-all shadow-md hover:shadow-lg"
+                      onClick={() => router.push(`/student/${matricule}/reports/${report.id}`)}
                     >
                       <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                         <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
@@ -92,28 +92,27 @@ export default function ReportsPage({ params }: { params: { matricule: string } 
                       </svg>
                       Voir
                     </button>
-                    {report.trimester <= 2 && (
-                      <button 
-                        className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg font-semibold text-sm flex items-center gap-2 transition-all shadow-md hover:shadow-lg"
-                        onClick={() => alert(`Téléchargement du bulletin du trimestre ${report.trimester}`)}
-                      >
-                        <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V8z" clipRule="evenodd" />
-                        </svg>
-                        {report.trimester === 1 ? "Publier D/D/PT" : "Encher D/D/PT"}
-                      </button>
-                    )}
-                    {report.trimester === 3 && (
-                      <button 
-                        className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg font-semibold text-sm flex items-center gap-2 transition-all shadow-md hover:shadow-lg"
-                        onClick={() => alert(`Téléchargement du bulletin du trimestre ${report.trimester}`)}
-                      >
-                        <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V8z" clipRule="evenodd" />
-                        </svg>
-                        Reclere D/D/PT
-                      </button>
-                    )}
+                    <button 
+                      className="flex-1 sm:flex-none bg-green-600 hover:bg-green-700 text-white px-5 py-2.5 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 transition-all shadow-md hover:shadow-lg"
+                      onClick={() => {
+                        // Simple download function
+                        const content = `BULLETIN TRIMESTRE ${report.trimester}\nMoyenne: ${report.average.toFixed(2)}/20`
+                        const blob = new Blob([content], { type: 'text/plain' })
+                        const url = URL.createObjectURL(blob)
+                        const a = document.createElement('a')
+                        a.href = url
+                        a.download = `Bulletin_T${report.trimester}.txt`
+                        document.body.appendChild(a)
+                        a.click()
+                        document.body.removeChild(a)
+                        URL.revokeObjectURL(url)
+                      }}
+                    >
+                      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clipRule="evenodd" />
+                      </svg>
+                      Télécharger
+                    </button>
                   </div>
                 </div>
               </div>
