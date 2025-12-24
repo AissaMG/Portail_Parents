@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation'
 import { getStudentByMatricule, getReportCardsByStudent, getGradesByStudent } from '@/lib/mockData'
+import { generateBulletinPDF } from '@/lib/pdfGenerator'
 
 export default function ReportDetailPage({ params }: { params: { matricule: string; reportId: string } }) {
   const { matricule, reportId } = params
@@ -53,41 +54,8 @@ export default function ReportDetailPage({ params }: { params: { matricule: stri
   }
 
   const handleDownload = () => {
-    // Créer un contenu de bulletin simple
-    const bulletinContent = `
-BULLETIN SCOLAIRE - TRIMESTRE ${report.trimester}
-========================================
-
-Élève: ${student.firstName} ${student.lastName}
-Matricule: ${student.matricule}
-Classe: ${student.class}
-Année scolaire: 2023 / 2024
-
-NOTES PAR MATIÈRE
-========================================
-
-${subjectDetails.map(detail => `
-${detail.subject}
-  Moyenne: ${detail.average.toFixed(2)}/20
-  Coefficient: ${detail.coefficient}
-  Notes: ${detail.grades.map(g => g.grade).join(', ')}
-`).join('\n')}
-
-========================================
-MOYENNE GÉNÉRALE: ${report.average.toFixed(2)}/20
-========================================
-    `.trim()
-
-    // Créer un blob et télécharger
-    const blob = new Blob([bulletinContent], { type: 'text/plain' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `Bulletin_T${report.trimester}_${student.matricule}.txt`
-    document.body.appendChild(a)
-    a.click()
-    document.body.removeChild(a)
-    URL.revokeObjectURL(url)
+    // Générer le PDF du bulletin
+    generateBulletinPDF(student, report, subjectDetails)
   }
 
   return (
@@ -118,12 +86,12 @@ MOYENNE GÉNÉRALE: ${report.average.toFixed(2)}/20
       </header>
 
       {/* Main Content */}
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Back Button */}
         <div className="mb-6">
           <button 
             onClick={() => router.push(`/student/${matricule}/reports`)}
-            className="text-blue-600 hover:text-blue-700 flex items-center gap-2 font-medium"
+            className="text-blue-600 hover:text-blue-700 flex items-center gap-2 font-medium transition-colors"
           >
             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clipRule="evenodd" />
@@ -133,73 +101,177 @@ MOYENNE GÉNÉRALE: ${report.average.toFixed(2)}/20
         </div>
 
         {/* Bulletin Card */}
-        <div className="bg-white rounded-2xl shadow-lg p-8">
-          {/* Header du bulletin */}
-          <div className="text-center mb-8 pb-6 border-b-2 border-gray-200">
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">Bulletin Scolaire</h1>
-            <h2 className="text-xl text-gray-700 mb-4">Trimestre {report.trimester}</h2>
-            <div className="grid grid-cols-2 gap-4 max-w-xl mx-auto text-left bg-gray-50 p-4 rounded-lg">
-              <div>
-                <p className="text-sm text-gray-500">Élève</p>
-                <p className="font-semibold">{student.firstName} {student.lastName}</p>
-              </div>
-              <div>
-                <p className="text-sm text-gray-500">Matricule</p>
-                <p className="font-semibold">{student.matricule}</p>
-              </div>
-              <div>
-                <p className="text-sm text-gray-500">Classe</p>
-                <p className="font-semibold">{student.class}</p>
-              </div>
-              <div>
-                <p className="text-sm text-gray-500">Année scolaire</p>
-                <p className="font-semibold">2023 / 2024</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Notes par matière */}
-          <div className="mb-8">
-            <h3 className="text-xl font-bold text-gray-900 mb-4">Notes par matière</h3>
-            <div className="space-y-4">
-              {subjectDetails.map((detail, index) => (
-                <div key={index} className="bg-gray-50 rounded-lg p-4">
-                  <div className="flex justify-between items-start mb-2">
-                    <h4 className="font-semibold text-gray-900">{detail.subject}</h4>
-                    <span className={`text-2xl font-bold ${getGradeColor(detail.average)}`}>
-                      {detail.average.toFixed(2)}/20
-                    </span>
-                  </div>
-                  <div className="flex justify-between text-sm text-gray-600">
-                    <span>Coefficient: {detail.coefficient}</span>
-                    <span>Notes: {detail.grades.map(g => g.grade).join(', ')}</span>
-                  </div>
-                  {detail.grades[0].comment && (
-                    <p className="text-sm text-gray-600 mt-2 italic">{detail.grades[0].comment}</p>
-                  )}
+        <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
+          {/* Header du bulletin - Design moderne */}
+          <div className="bg-gradient-to-r from-blue-600 to-blue-500 px-8 py-8 text-white">
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center gap-4">
+                <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center">
+                  <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9 2a2 2 0 00-2 2v8a2 2 0 002 2h6a2 2 0 002-2V6.414A2 2 0 0016.414 5L14 2.586A2 2 0 0012.586 2H9z" />
+                    <path d="M3 8a2 2 0 012-2v10h8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z" />
+                  </svg>
                 </div>
-              ))}
+                <div>
+                  <h1 className="text-3xl font-bold mb-1">Bulletin Scolaire</h1>
+                  <p className="text-white/90 text-lg">Trimestre {report.trimester}</p>
+                </div>
+              </div>
+              <button 
+                onClick={handleDownload}
+                className="hidden sm:flex items-center gap-2 bg-white/20 backdrop-blur-sm hover:bg-white/30 px-6 py-3 rounded-xl font-semibold transition-all"
+              >
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clipRule="evenodd" />
+                </svg>
+                Télécharger
+              </button>
+            </div>
+
+            {/* Info étudiant dans le header */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-3">
+                <p className="text-white/70 text-xs mb-1">Élève</p>
+                <p className="font-bold text-sm">{student.firstName} {student.lastName}</p>
+              </div>
+              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-3">
+                <p className="text-white/70 text-xs mb-1">Matricule</p>
+                <p className="font-bold text-sm">{student.matricule}</p>
+              </div>
+              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-3">
+                <p className="text-white/70 text-xs mb-1">Classe</p>
+                <p className="font-bold text-sm">{student.class}</p>
+              </div>
+              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-3">
+                <p className="text-white/70 text-xs mb-1">Année scolaire</p>
+                <p className="font-bold text-sm">2023 / 2024</p>
+              </div>
             </div>
           </div>
 
-          {/* Moyenne générale */}
-          <div className="bg-blue-50 rounded-lg p-6 text-center border-2 border-blue-200">
-            <p className="text-lg text-gray-700 mb-2">Moyenne générale</p>
-            <p className="text-4xl font-bold text-blue-600">{report.average.toFixed(2)}/20</p>
+          {/* Corps du bulletin */}
+          <div className="p-8">
+
+          {/* Notes par matière - Style tableau moderne */}
+          <div className="mb-8">
+            <h3 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-3">
+              <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                <svg className="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
+                  <path fillRule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clipRule="evenodd" />
+                </svg>
+              </div>
+              Notes par matière
+            </h3>
+            
+            {/* Tableau des notes */}
+            <div className="overflow-hidden rounded-2xl border-2 border-gray-200">
+              <table className="w-full">
+                <thead className="bg-gradient-to-r from-gray-50 to-gray-100">
+                  <tr>
+                    <th className="px-6 py-4 text-left text-sm font-bold text-gray-700">Matière</th>
+                    <th className="px-6 py-4 text-center text-sm font-bold text-gray-700">Note</th>
+                    <th className="px-6 py-4 text-center text-sm font-bold text-gray-700">Coefficient</th>
+                    <th className="px-6 py-4 text-center text-sm font-bold text-gray-700">Trimestre</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-200">
+                  {subjectDetails.map((detail, index) => (
+                    <tr key={index} className="hover:bg-blue-50/50 transition-colors">
+                      <td className="px-6 py-4">
+                        <span className="font-semibold text-gray-900">{detail.subject}</span>
+                      </td>
+                      <td className="px-6 py-4 text-center">
+                        <span className={`inline-flex items-center justify-center px-4 py-2 rounded-xl text-white font-bold text-lg shadow-md ${
+                          detail.average >= 15 ? 'bg-gradient-to-r from-teal-500 to-teal-600' :
+                          detail.average >= 13 ? 'bg-gradient-to-r from-orange-500 to-orange-600' :
+                          detail.average >= 10 ? 'bg-gradient-to-r from-yellow-500 to-yellow-600' :
+                          'bg-gradient-to-r from-red-500 to-red-600'
+                        }`}>
+                          {detail.average.toFixed(1).replace('.', ',')}
+                        </span>
+                      </td>
+                      <td className="px-6 py-4 text-center text-gray-700 font-medium">
+                        {detail.coefficient}
+                      </td>
+                      <td className="px-6 py-4 text-center text-gray-600">
+                        {report.trimester}ème B
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
 
-          {/* Observations */}
-          <div className="mt-6 p-4 bg-yellow-50 rounded-lg border border-yellow-200">
-            <h4 className="font-semibold text-gray-900 mb-2">Observations</h4>
-            <p className="text-sm text-gray-700">
-              {report.average >= 15 
-                ? "Excellent travail ! Continue ainsi."
-                : report.average >= 13
-                ? "Bon travail, continue tes efforts."
-                : report.average >= 10
-                ? "Résultats satisfaisants, peut mieux faire."
-                : "Doit redoubler d'efforts."}
-            </p>
+          {/* Moyenne générale - Card mise en avant */}
+          <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl shadow-xl p-8 text-white mb-8">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-white/80 text-lg mb-2">Moyenne générale du trimestre</p>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-6xl font-bold">{report.average.toFixed(2).replace('.', ',')}</span>
+                  <span className="text-3xl text-white/80">/20</span>
+                </div>
+              </div>
+              <div className="hidden sm:block w-32 h-32 bg-white/10 backdrop-blur-sm rounded-3xl flex items-center justify-center">
+                <svg className="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          {/* Observations et appréciation */}
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-6 border-2 border-purple-200">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 bg-purple-500 rounded-lg flex items-center justify-center">
+                  <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
+                  </svg>
+                </div>
+                <h4 className="font-bold text-gray-900 text-lg">Appréciation</h4>
+              </div>
+              <p className="text-gray-700 leading-relaxed">
+                {report.average >= 15 
+                  ? "Excellent travail ! L'élève montre une grande maîtrise des compétences. Continue sur cette lancée !"
+                  : report.average >= 13
+                  ? "Bon travail dans l'ensemble. L'élève fait preuve de sérieux. Continue tes efforts !"
+                  : report.average >= 10
+                  ? "Résultats satisfaisants mais peut mieux faire. Un peu plus de travail permettrait d'améliorer les résultats."
+                  : "Les résultats nécessitent une attention particulière. L'élève doit redoubler d'efforts et demander de l'aide si nécessaire."}
+              </p>
+            </div>
+
+            <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6 border-2 border-green-200">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center">
+                  <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                  </svg>
+                </div>
+                <h4 className="font-bold text-gray-900 text-lg">Validation</h4>
+              </div>
+              <div className="space-y-3">
+                <div className="flex items-center gap-2">
+                  <svg className="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                  </svg>
+                  <span className="text-gray-700 font-medium">Bulletin validé</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <svg className="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                  </svg>
+                  <span className="text-gray-700 font-medium">Année: 2023/2024</span>
+                </div>
+                <div className="mt-4 pt-4 border-t border-green-200">
+                  <p className="text-sm text-gray-600">Date d'édition: {new Date().toLocaleDateString('fr-FR')}</p>
+                </div>
+              </div>
+            </div>
+          </div>
           </div>
         </div>
       </main>

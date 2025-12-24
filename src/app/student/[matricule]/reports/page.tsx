@@ -1,7 +1,8 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { getStudentByMatricule, getReportCardsByStudent } from '@/lib/mockData'
+import { getStudentByMatricule, getReportCardsByStudent, getGradesByStudent } from '@/lib/mockData'
+import { generateBulletinPDF } from '@/lib/pdfGenerator'
 
 export default function ReportsPage({ params }: { params: { matricule: string } }) {
   const { matricule } = params
@@ -95,17 +96,33 @@ export default function ReportsPage({ params }: { params: { matricule: string } 
                     <button 
                       className="flex-1 sm:flex-none bg-green-600 hover:bg-green-700 text-white px-5 py-2.5 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 transition-all shadow-md hover:shadow-lg"
                       onClick={() => {
-                        // Simple download function
-                        const content = `BULLETIN TRIMESTRE ${report.trimester}\nMoyenne: ${report.average.toFixed(2)}/20`
-                        const blob = new Blob([content], { type: 'text/plain' })
-                        const url = URL.createObjectURL(blob)
-                        const a = document.createElement('a')
-                        a.href = url
-                        a.download = `Bulletin_T${report.trimester}.txt`
-                        document.body.appendChild(a)
-                        a.click()
-                        document.body.removeChild(a)
-                        URL.revokeObjectURL(url)
+                        // Récupérer les notes pour ce trimestre
+                        const allGrades = getGradesByStudent(student.id)
+                        const trimesterGrades = allGrades.filter(g => g.trimester === report.trimester)
+                        
+                        // Group by subject
+                        const gradesBySubject = trimesterGrades.reduce((acc, grade) => {
+                          if (!acc[grade.subject]) {
+                            acc[grade.subject] = []
+                          }
+                          acc[grade.subject].push(grade)
+                          return acc
+                        }, {} as Record<string, typeof trimesterGrades>)
+                        
+                        // Calculate average per subject
+                        const subjectDetails = Object.entries(gradesBySubject).map(([subject, grades]) => {
+                          const avg = grades.reduce((sum, g) => sum + g.grade, 0) / grades.length
+                          const coef = grades[0].coefficient
+                          return {
+                            subject,
+                            average: avg,
+                            coefficient: coef,
+                            grades: grades
+                          }
+                        })
+                        
+                        // Générer le PDF
+                        generateBulletinPDF(student, report, subjectDetails)
                       }}
                     >
                       <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
