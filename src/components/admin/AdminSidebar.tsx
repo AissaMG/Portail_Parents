@@ -8,25 +8,49 @@ export default function AdminSidebar() {
   const router = useRouter()
 
   const navItems = [
-    { icon: '📊', label: 'Dashboard', href: '/admin/dashboard' },
-    { icon: '👥', label: 'Élèves', href: '/admin/students' },
-    { icon: '📝', label: 'Notes', href: '/admin/grades' },
+    { 
+      icon: <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" /></svg>,
+      label: 'Dashboard', 
+      href: '/admin/dashboard',
+      color: 'from-blue-500 to-blue-600'
+    },
+    { 
+      icon: <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z" /></svg>,
+      label: 'Élèves', 
+      href: '/admin/students',
+      color: 'from-purple-500 to-purple-600'
+    },
+    { 
+      icon: <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" /><path fillRule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clipRule="evenodd" /></svg>,
+      label: 'Notes', 
+      href: '/admin/grades',
+      color: 'from-teal-500 to-teal-600'
+    },
   ]
 
   const handleLogout = () => {
-    sessionStorage.removeItem('adminAuth')
+    localStorage.removeItem('adminAuth')
     router.push('/')
   }
 
   return (
-    <aside className="w-64 bg-white border-r border-gray-200 min-h-screen flex flex-col">
-      <div className="p-6 border-b border-gray-200">
-        <h1 className="text-xl font-bold text-primary flex items-center gap-2">
-          🎓 Portail Admin
-        </h1>
-        <p className="text-sm text-textGray mt-1">Gestion École</p>
+    <aside className="w-72 bg-gradient-to-b from-gray-900 to-gray-800 min-h-screen flex flex-col shadow-2xl">
+      {/* Header avec gradient */}
+      <div className="p-6 bg-gradient-to-r from-blue-600 to-blue-500">
+        <div className="flex items-center gap-3 mb-2">
+          <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+            <svg className="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3z" />
+            </svg>
+          </div>
+          <div>
+            <h1 className="text-xl font-bold text-white">Portail Admin</h1>
+            <p className="text-sm text-blue-100">Gestion École</p>
+          </div>
+        </div>
       </div>
 
+      {/* Navigation */}
       <nav className="flex-1 p-4">
         <ul className="space-y-2">
           {navItems.map((item) => {
@@ -35,14 +59,21 @@ export default function AdminSidebar() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
+                  className={`group flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all ${
                     isActive
-                      ? 'bg-primary text-white'
-                      : 'text-gray-700 hover:bg-gray-100'
+                      ? `bg-gradient-to-r ${item.color} text-white shadow-lg scale-105`
+                      : 'text-gray-300 hover:bg-gray-700/50 hover:text-white'
                   }`}
                 >
-                  <span className="text-xl">{item.icon}</span>
-                  <span className="font-medium">{item.label}</span>
+                  <div className={`${isActive ? 'scale-110' : 'group-hover:scale-110'} transition-transform`}>
+                    {item.icon}
+                  </div>
+                  <span className="font-semibold">{item.label}</span>
+                  {isActive && (
+                    <svg className="w-4 h-4 ml-auto" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" />
+                    </svg>
+                  )}
                 </Link>
               </li>
             )
@@ -50,13 +81,16 @@ export default function AdminSidebar() {
         </ul>
       </nav>
 
-      <div className="p-4 border-t border-gray-200">
+      {/* Footer avec déconnexion */}
+      <div className="p-4 border-t border-gray-700">
         <button
           onClick={handleLogout}
-          className="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors w-full"
+          className="flex items-center gap-3 px-4 py-3.5 rounded-xl text-gray-300 hover:bg-red-500/20 hover:text-red-400 transition-all w-full group"
         >
-          <span className="text-xl">🚪</span>
-          <span className="font-medium">Déconnexion</span>
+          <svg className="w-6 h-6 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+            <path fillRule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 102 0V4a1 1 0 00-1-1zm10.293 9.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L14.586 9H7a1 1 0 100 2h7.586l-1.293 1.293z" clipRule="evenodd" />
+          </svg>
+          <span className="font-semibold">Déconnexion</span>
         </button>
       </div>
     </aside>
