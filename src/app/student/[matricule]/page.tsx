@@ -123,12 +123,12 @@ export default function StudentProfile({ params }: { params: { matricule: string
               {/* Notes Card */}
               <button
                 onClick={() => router.push(`/student/${matricule}/grades`)}
-                className="relative overflow-hidden bg-gradient-to-br from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 rounded-3xl shadow-lg hover:shadow-2xl transition-all p-6 group"
+                className="relative overflow-hidden bg-gradient-to-br from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 rounded-3xl shadow-lg hover:shadow-2xl transition-all p-6 group h-[200px]"
               >
                 <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16"></div>
                 <div className="absolute bottom-0 left-0 w-24 h-24 bg-white/10 rounded-full -ml-12 -mb-12"></div>
                 
-                <div className="relative">
+                <div className="relative h-full flex flex-col">
                   <div className="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                     <svg className="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
                       <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
@@ -136,7 +136,7 @@ export default function StudentProfile({ params }: { params: { matricule: string
                     </svg>
                   </div>
                   <h3 className="text-2xl font-bold text-white mb-2">Notes</h3>
-                  <p className="text-white/90 text-sm mb-4">Consultez les notes en temps réel</p>
+                  <p className="text-white/90 text-sm mb-4 flex-1">Consultez les notes en temps réel</p>
                   <div className="flex items-center text-white/80 text-sm">
                     <span>Voir les détails</span>
                     <svg className="w-4 h-4 ml-2 group-hover:translate-x-2 transition-transform" fill="currentColor" viewBox="0 0 20 20">
@@ -149,12 +149,12 @@ export default function StudentProfile({ params }: { params: { matricule: string
               {/* Bulletins Card */}
               <button
                 onClick={() => router.push(`/student/${matricule}/reports`)}
-                className="relative overflow-hidden bg-gradient-to-br from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 rounded-3xl shadow-lg hover:shadow-2xl transition-all p-6 group"
+                className="relative overflow-hidden bg-gradient-to-br from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 rounded-3xl shadow-lg hover:shadow-2xl transition-all p-6 group h-[200px]"
               >
                 <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16"></div>
                 <div className="absolute bottom-0 left-0 w-24 h-24 bg-white/10 rounded-full -ml-12 -mb-12"></div>
                 
-                <div className="relative">
+                <div className="relative h-full flex flex-col">
                   <div className="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                     <svg className="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
                       <path d="M9 2a2 2 0 00-2 2v8a2 2 0 002 2h6a2 2 0 002-2V6.414A2 2 0 0016.414 5L14 2.586A2 2 0 0012.586 2H9z" />
@@ -162,7 +162,7 @@ export default function StudentProfile({ params }: { params: { matricule: string
                     </svg>
                   </div>
                   <h3 className="text-2xl font-bold text-white mb-2">Bulletins</h3>
-                  <p className="text-white/90 text-sm mb-4">Téléchargez les bulletins scolaires</p>
+                  <p className="text-white/90 text-sm mb-4 flex-1">Téléchargez les bulletins scolaires</p>
                   <div className="flex items-center text-white/80 text-sm">
                     <span>Accéder</span>
                     <svg className="w-4 h-4 ml-2 group-hover:translate-x-2 transition-transform" fill="currentColor" viewBox="0 0 20 20">
@@ -175,20 +175,20 @@ export default function StudentProfile({ params }: { params: { matricule: string
               {/* Progression Card */}
               <button
                 onClick={() => router.push(`/student/${matricule}/progress`)}
-                className="relative overflow-hidden bg-gradient-to-br from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 rounded-3xl shadow-lg hover:shadow-2xl transition-all p-6 group md:col-span-2"
+                className="relative overflow-hidden bg-gradient-to-br from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 rounded-3xl shadow-lg hover:shadow-2xl transition-all p-6 group md:col-span-2 h-[200px]"
               >
                 <div className="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full -mr-20 -mt-20"></div>
                 <div className="absolute bottom-0 left-0 w-32 h-32 bg-white/10 rounded-full -ml-16 -mb-16"></div>
                 
-                <div className="relative flex items-center gap-6">
-                  <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform flex-shrink-0">
-                    <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                <div className="relative h-full flex md:flex-row flex-col md:items-center gap-6">
+                  <div className="w-14 h-14 md:w-16 md:h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform flex-shrink-0">
+                    <svg className="w-7 h-7 md:w-8 md:h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
                       <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z" />
                     </svg>
                   </div>
-                  <div className="flex-1 text-left">
+                  <div className="flex-1 flex flex-col justify-center">
                     <h3 className="text-2xl font-bold text-white mb-2">Progression</h3>
-                    <p className="text-white/90 text-sm mb-3">Suivez l'évolution avec des graphiques détaillés</p>
+                    <p className="text-white/90 text-sm mb-3 md:mb-4">Suivez l'évolution avec des graphiques détaillés</p>
                     <div className="flex items-center text-white/80 text-sm">
                       <span>Voir l'évolution</span>
                       <svg className="w-4 h-4 ml-2 group-hover:translate-x-2 transition-transform" fill="currentColor" viewBox="0 0 20 20">
