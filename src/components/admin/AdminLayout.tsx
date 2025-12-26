@@ -14,11 +14,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }
 
   return (
-    <div className="flex min-h-screen bg-gray-50">
+    <div className="flex h-screen overflow-hidden bg-gray-50">
       <AdminSidebar isOpen={isSidebarOpen} setIsOpen={setIsSidebarOpen} />
-      <main className="flex-1 overflow-x-hidden lg:ml-0">
+      <main className="flex-1 flex flex-col overflow-hidden lg:ml-0">
         {/* Header Fixe */}
-        <div className="fixed top-0 right-0 left-0 lg:left-72 z-30 bg-white border-b border-gray-200 px-4 sm:px-8 py-4 flex justify-between items-center shadow-sm">
+        <div className="flex-shrink-0 bg-white border-b border-gray-200 px-4 sm:px-8 py-4 flex justify-between items-center shadow-sm z-30">
           {/* Bouton Menu Mobile */}
           <button
             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
@@ -46,10 +46,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </div>
         </div>
 
-        {/* Spacer pour compenser le header fixe */}
-        <div className="h-[73px]"></div>
-        
-        {children}
+        {/* Contenu scrollable */}
+        <div className="flex-1 overflow-y-auto">
+          {children}
+        </div>
       </main>
     </div>
   )

@@ -50,7 +50,7 @@ export default function AdminSidebar({ isOpen, setIsOpen }: AdminSidebarProps) {
       )}
 
       {/* Sidebar */}
-      <aside className={`fixed lg:static inset-y-0 left-0 z-40 w-72 bg-gradient-to-b from-gray-900 to-gray-800 min-h-screen flex flex-col shadow-2xl transform transition-transform duration-300 ${
+      <aside className={`fixed lg:static inset-y-0 left-0 z-40 w-72 bg-gradient-to-b from-gray-900 to-gray-800 h-screen flex flex-col shadow-2xl transform transition-transform duration-300 overflow-hidden ${
         isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
       }`}>
       {/* Header avec gradient */}
@@ -69,7 +69,7 @@ export default function AdminSidebar({ isOpen, setIsOpen }: AdminSidebarProps) {
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 p-4">
+      <nav className="flex-1 p-4 overflow-y-auto">
         <ul className="space-y-2">
           {navItems.map((item) => {
             const isActive = pathname === item.href
