@@ -28,8 +28,8 @@ export default function ProgressPage({ params }: { params: { matricule: string }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-50">
-      {/* Header */}
-      <header className="bg-white shadow-sm border-b border-gray-200">
+      {/* Header Fixe */}
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm border-b border-gray-200 backdrop-blur-sm bg-white/95">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -48,6 +48,9 @@ export default function ProgressPage({ params }: { params: { matricule: string }
           </div>
         </div>
       </header>
+
+      {/* Spacer pour compenser le header fixe */}
+      <div className="h-[73px]"></div>
 
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
