@@ -42,7 +42,7 @@ export default function AdminDashboard() {
         </div>
 
         {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8">
           {stats.map((stat, index) => {
             const colors = [
               { from: 'from-blue-500', to: 'to-blue-600', bg: 'bg-blue-50' },
@@ -53,15 +53,15 @@ export default function AdminDashboard() {
             const color = colors[index];
             
             return (
-              <div key={index} className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all p-6 group hover:scale-105">
-                <div className="flex items-start justify-between mb-4">
-                  <div className={`w-14 h-14 bg-gradient-to-r ${color.from} ${color.to} rounded-xl flex items-center justify-center text-white text-2xl shadow-md group-hover:scale-110 transition-transform`}>
+              <div key={index} className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all p-4 sm:p-6 group hover:scale-105">
+                <div className="flex flex-col sm:flex-row items-start justify-between mb-3 sm:mb-4">
+                  <div className={`w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-r ${color.from} ${color.to} rounded-xl flex items-center justify-center text-white text-xl sm:text-2xl shadow-md group-hover:scale-110 transition-transform mb-2 sm:mb-0`}>
                     {stat.icon}
                   </div>
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-gray-500 mb-1">{stat.label}</p>
-                  <p className="text-4xl font-bold text-gray-900">{stat.value}</p>
+                  <p className="text-xs sm:text-sm font-medium text-gray-500 mb-1">{stat.label}</p>
+                  <p className="text-2xl sm:text-4xl font-bold text-gray-900">{stat.value}</p>
                 </div>
               </div>
             );

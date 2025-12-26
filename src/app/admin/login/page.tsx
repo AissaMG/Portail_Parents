@@ -28,7 +28,7 @@ export default function AdminLogin() {
   }
 
   return (
-    <div className="min-h-screen relative overflow-hidden">
+    <div className="h-screen w-screen fixed inset-0 overflow-hidden">
       {/* Background avec dégradé bleu */}
       <div className="absolute inset-0 bg-gradient-to-br from-blue-400 via-blue-500 to-blue-700">
         {/* Pattern décoratif */}
@@ -56,8 +56,8 @@ export default function AdminLogin() {
       </div>
 
       {/* Contenu principal centré */}
-      <div className="relative z-10 min-h-screen flex items-center justify-center px-4 py-8">
-        <div className="w-full max-w-md mx-auto">
+      <div className="relative z-10 h-full w-full flex items-center justify-center px-4 py-8 overflow-y-auto">
+        <div className="w-full max-w-md mx-auto my-auto">
           
           {/* Icône Admin */}
           <div className="text-center mb-8">

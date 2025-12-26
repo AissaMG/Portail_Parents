@@ -1,9 +1,15 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 
-export default function AdminSidebar() {
+interface AdminSidebarProps {
+  isOpen: boolean
+  setIsOpen: (isOpen: boolean) => void
+}
+
+export default function AdminSidebar({ isOpen, setIsOpen }: AdminSidebarProps) {
   const pathname = usePathname()
   const router = useRouter()
 
@@ -34,7 +40,19 @@ export default function AdminSidebar() {
   }
 
   return (
-    <aside className="w-72 bg-gradient-to-b from-gray-900 to-gray-800 min-h-screen flex flex-col shadow-2xl">
+    <>
+      {/* Overlay pour mobile */}
+      {isOpen && (
+        <div
+          className="lg:hidden fixed inset-0 bg-black/50 z-40"
+          onClick={() => setIsOpen(false)}
+        ></div>
+      )}
+
+      {/* Sidebar */}
+      <aside className={`fixed lg:static inset-y-0 left-0 z-40 w-72 bg-gradient-to-b from-gray-900 to-gray-800 min-h-screen flex flex-col shadow-2xl transform transition-transform duration-300 ${
+        isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+      }`}>
       {/* Header avec gradient */}
       <div className="p-6 bg-gradient-to-r from-blue-600 to-blue-500">
         <div className="flex items-center gap-3 mb-2">
@@ -59,6 +77,7 @@ export default function AdminSidebar() {
               <li key={item.href}>
                 <Link
                   href={item.href}
+                  onClick={() => setIsOpen(false)}
                   className={`group flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all ${
                     isActive
                       ? `bg-gradient-to-r ${item.color} text-white shadow-lg scale-105`
@@ -94,5 +113,6 @@ export default function AdminSidebar() {
         </button>
       </div>
     </aside>
+    </>
   )
 }
