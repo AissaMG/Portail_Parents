@@ -1,9 +1,9 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import AdminLayout from '@/components/admin/AdminLayout'
 import ProtectedRoute from '@/components/admin/ProtectedRoute'
-import { mockStudents, mockGrades, mockReportCards } from '@/lib/mockData'
+import { mockStudents, mockGrades, mockReportCards, mockAnnouncements, mockHomeworks, mockAttendances, mockBehaviors } from '@/lib/mockData'
 
 export default function AdminDashboard() {
   const [searchQuery, setSearchQuery] = useState('')
@@ -173,6 +173,100 @@ export default function AdminDashboard() {
                 )}
               </tbody>
             </table>
+          </div>
+        </div>
+
+        {/* Widgets Row */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+          {/* Annonces récentes */}
+          <div className="bg-white rounded-2xl shadow-lg p-6">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-bold text-gray-900">Annonces récentes</h3>
+              <a href="/admin/announcements" className="text-sm text-blue-600 hover:text-blue-700 font-medium">Voir tout →</a>
+            </div>
+            <div className="space-y-3">
+              {mockAnnouncements.slice(0, 3).map((a)=>{
+                const tagCls = a.type === 'AVIS' ? 'bg-amber-100 text-amber-700' : a.type === 'EVENT' ? 'bg-indigo-100 text-indigo-700' : 'bg-blue-100 text-blue-700'
+                return (
+                  <div key={a.id} className="p-3 bg-gray-50 rounded-lg">
+                    <div className="flex items-start justify-between gap-2 mb-1">
+                      <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${tagCls}`}>{a.type}</span>
+                      <span className="text-xs text-gray-500">{new Date(a.publishedAt).toLocaleDateString('fr-FR')}</span>
+                    </div>
+                    <p className="text-sm font-medium text-gray-900 line-clamp-2">{a.title}</p>
+                  </div>
+                )
+              })}
+              {mockAnnouncements.length === 0 && <p className="text-sm text-gray-500 text-center py-4">Aucune annonce</p>}
+            </div>
+          </div>
+
+          {/* Devoirs à venir */}
+          <div className="bg-white rounded-2xl shadow-lg p-6">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-bold text-gray-900">Devoirs à venir</h3>
+              <a href="/admin/homework" className="text-sm text-blue-600 hover:text-blue-700 font-medium">Voir tout →</a>
+            </div>
+            <div className="space-y-3">
+              {mockHomeworks.filter(h => new Date(h.dueDate) >= new Date()).slice(0, 3).map((h)=>{
+                const due = new Date(h.dueDate)
+                const isOverdue = due.getTime() < new Date().setHours(0,0,0,0)
+                return (
+                  <div key={h.id} className="p-3 bg-gray-50 rounded-lg">
+                    <div className="flex items-start justify-between gap-2 mb-1">
+                      <span className="text-xs font-semibold text-gray-600">{h.class}</span>
+                      <span className={`text-xs font-semibold ${isOverdue ? 'text-red-600':'text-blue-600'}`}>
+                        {due.toLocaleDateString('fr-FR', { day:'2-digit', month:'short'})}
+                      </span>
+                    </div>
+                    <p className="text-sm font-medium text-gray-900">{h.subject}</p>
+                    <p className="text-xs text-gray-600 line-clamp-1">{h.title}</p>
+                  </div>
+                )
+              })}
+              {mockHomeworks.length === 0 && <p className="text-sm text-gray-500 text-center py-4">Aucun devoir</p>}
+            </div>
+          </div>
+
+          {/* Stats présence du jour */}
+          <div className="bg-white rounded-2xl shadow-lg p-6">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-bold text-gray-900">Présence du jour</h3>
+              <a href="/admin/attendance" className="text-sm text-blue-600 hover:text-blue-700 font-medium">Voir tout →</a>
+            </div>
+            <div className="space-y-3">
+              {(() => {
+                const today = new Date().toISOString().split('T')[0]
+                const todayAttendances = mockAttendances.filter(a => a.date.split('T')[0] === today)
+                const present = todayAttendances.filter(a => a.status === 'PRESENT').length
+                const retard = todayAttendances.filter(a => a.status === 'RETARD').length
+                const absent = todayAttendances.filter(a => a.status === 'ABSENT').length
+                const total = mockStudents.length
+                const tauxPresence = total > 0 ? ((present / total) * 100).toFixed(0) : '0'
+                return (
+                  <>
+                    <div className="text-center py-4">
+                      <div className="text-4xl font-bold text-green-600 mb-1">{tauxPresence}%</div>
+                      <div className="text-sm text-gray-500">Taux de présence</div>
+                    </div>
+                    <div className="grid grid-cols-3 gap-2">
+                      <div className="p-3 bg-green-50 rounded-lg text-center">
+                        <div className="text-2xl font-bold text-green-600">{present}</div>
+                        <div className="text-xs text-gray-600">Présents</div>
+                      </div>
+                      <div className="p-3 bg-amber-50 rounded-lg text-center">
+                        <div className="text-2xl font-bold text-amber-600">{retard}</div>
+                        <div className="text-xs text-gray-600">Retards</div>
+                      </div>
+                      <div className="p-3 bg-red-50 rounded-lg text-center">
+                        <div className="text-2xl font-bold text-red-600">{absent}</div>
+                        <div className="text-xs text-gray-600">Absents</div>
+                      </div>
+                    </div>
+                  </>
+                )
+              })()}
+            </div>
           </div>
         </div>
 

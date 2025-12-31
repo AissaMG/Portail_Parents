@@ -79,3 +79,280 @@ export function calculateAverage(grades: typeof mockGrades) {
   const totalCoef = grades.reduce((sum, g) => sum + g.coefficient, 0)
   return totalPoints / totalCoef
 }
+
+// --------------------
+// Devoirs (Mocks)
+// --------------------
+export type MockHomework = {
+  id: string
+  class: string
+  subject: string
+  title: string
+  description: string
+  dueDate: string // ISO date string
+}
+
+export const mockHomeworks: MockHomework[] = [
+  {
+    id: 'h1',
+    class: '3ème A',
+    subject: 'Mathématiques',
+    title: "Exercices sur les fractions",
+    description: "Réaliser les exercices 3 à 7 page 42. Montrer les étapes du calcul.",
+    dueDate: new Date(new Date().getTime() + 24*3600*1000).toISOString(),
+  },
+  {
+    id: 'h2',
+    class: '3ème A',
+    subject: 'Français',
+    title: "Rédaction: récit d’aventure",
+    description: "Rédiger un récit de 20 lignes minimum. Soigner l’orthographe.",
+    dueDate: new Date(new Date().getTime() + 3*24*3600*1000).toISOString(),
+  },
+  {
+    id: 'h3',
+    class: '4ème B',
+    subject: 'Histoire-Géo',
+    title: 'Carte des capitales',
+    description: "Apprendre les capitales des pays d’Afrique de l’Ouest. QCM prévu.",
+    dueDate: new Date(new Date().getTime() - 24*3600*1000).toISOString(),
+  },
+  {
+    id: 'h4',
+    class: '4ème B',
+    subject: 'Sciences',
+    title: "Rapport: cycle de l’eau",
+    description: "Préparer un court rapport illustré (1 page) sur le cycle de l’eau.",
+    dueDate: new Date(new Date().getTime() + 5*24*3600*1000).toISOString(),
+  },
+]
+
+export function getHomeworksByClass(className: string) {
+  return mockHomeworks.filter(h => h.class === className)
+}
+
+export function getHomeworksForStudent(student: { class: string }) {
+  return mockHomeworks.filter(h => h.class === student.class)
+}
+
+// --------------------
+// Annonces (Mocks)
+// --------------------
+export type AnnouncementType = 'INFO' | 'AVIS' | 'EVENT'
+
+export type MockAnnouncement = {
+  id: string
+  class?: string // undefined => toute l'école
+  type: AnnouncementType
+  title: string
+  content: string
+  publishedAt: string // ISO
+}
+
+export const mockAnnouncements: MockAnnouncement[] = [
+  {
+    id: 'a1',
+    type: 'INFO',
+    title: 'Information de la semaine',
+    content: "Semaine de révision pour tous les élèves.",
+    publishedAt: new Date().toISOString(),
+  },
+  {
+    id: 'a2',
+    class: '3ème A',
+    type: 'AVIS',
+    title: 'Sortie pédagogique',
+    content: "Rappel: sortie vendredi. Autorisation parentale requise.",
+    publishedAt: new Date(Date.now() - 2*24*3600*1000).toISOString(),
+  },
+  {
+    id: 'a3',
+    class: '4ème B',
+    type: 'EVENT',
+    title: 'Réunion parents-professeurs',
+    content: "Réunion lundi à 17h pour la classe 4ème B.",
+    publishedAt: new Date(Date.now() - 1*24*3600*1000).toISOString(),
+  },
+]
+
+export function getAnnouncementsByClass(className: string) {
+  return mockAnnouncements.filter(a => !a.class || a.class === className)
+}
+
+export function getAnnouncementsForStudent(student: { class: string }) {
+  return getAnnouncementsByClass(student.class)
+}
+
+// --------------------
+// Discipline/Comportement (Mocks)
+// --------------------
+export type BehaviorCategory = 'TENUE' | 'DISCIPLINE' | 'RAS'
+
+export type MockBehavior = {
+  id: string
+  studentId: string
+  category: BehaviorCategory
+  date: string // ISO
+  comment: string
+}
+
+export const mockBehaviors: MockBehavior[] = [
+  {
+    id: 'b1',
+    studentId: '1',
+    category: 'RAS',
+    date: new Date(Date.now() - 1*24*3600*1000).toISOString(),
+    comment: 'Rien à signaler, comportement exemplaire.',
+  },
+  {
+    id: 'b2',
+    studentId: '1',
+    category: 'TENUE',
+    date: new Date(Date.now() - 3*24*3600*1000).toISOString(),
+    comment: 'Uniforme incomplet (manque cravate).',
+  },
+  {
+    id: 'b3',
+    studentId: '1',
+    category: 'RAS',
+    date: new Date(Date.now() - 7*24*3600*1000).toISOString(),
+    comment: 'Excellente semaine.',
+  },
+  {
+    id: 'b4',
+    studentId: '2',
+    category: 'DISCIPLINE',
+    date: new Date(Date.now() - 2*24*3600*1000).toISOString(),
+    comment: 'Bavardage en classe. Avertissement.',
+  },
+]
+
+export function getBehaviorsByStudent(studentId: string) {
+  return mockBehaviors.filter(b => b.studentId === studentId).sort((a,b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+}
+
+// --------------------
+// Présence (Mocks)
+// --------------------
+export type AttendanceStatus = 'PRESENT' | 'ABSENT' | 'RETARD'
+
+export type MockAttendance = {
+  id: string
+  studentId: string
+  date: string // ISO
+  status: AttendanceStatus
+  reason?: string
+}
+
+export const mockAttendances: MockAttendance[] = [
+  {
+    id: 'att1',
+    studentId: '1',
+    date: new Date().toISOString(),
+    status: 'PRESENT',
+  },
+  {
+    id: 'att2',
+    studentId: '1',
+    date: new Date(Date.now() - 1*24*3600*1000).toISOString(),
+    status: 'PRESENT',
+  },
+  {
+    id: 'att3',
+    studentId: '1',
+    date: new Date(Date.now() - 2*24*3600*1000).toISOString(),
+    status: 'RETARD',
+    reason: 'Transport',
+  },
+  {
+    id: 'att4',
+    studentId: '1',
+    date: new Date(Date.now() - 3*24*3600*1000).toISOString(),
+    status: 'PRESENT',
+  },
+  {
+    id: 'att5',
+    studentId: '1',
+    date: new Date(Date.now() - 5*24*3600*1000).toISOString(),
+    status: 'ABSENT',
+    reason: 'Maladie',
+  },
+  {
+    id: 'att6',
+    studentId: '2',
+    date: new Date().toISOString(),
+    status: 'PRESENT',
+  },
+  {
+    id: 'att7',
+    studentId: '2',
+    date: new Date(Date.now() - 1*24*3600*1000).toISOString(),
+    status: 'ABSENT',
+    reason: 'Rendez-vous médical',
+  },
+]
+
+export function getAttendancesByStudent(studentId: string) {
+  return mockAttendances.filter(a => a.studentId === studentId).sort((a,b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+}
+
+// --------------------
+// Financier (Mocks)
+// --------------------
+export type PaymentStatus = 'PAID' | 'PENDING' | 'OVERDUE'
+
+export type MockPayment = {
+  id: string
+  studentId: string
+  amount: number
+  dueDate: string // ISO
+  paidDate?: string // ISO
+  status: PaymentStatus
+  description: string
+}
+
+export const mockPayments: MockPayment[] = [
+  {
+    id: 'pay1',
+    studentId: '1',
+    amount: 50000,
+    dueDate: new Date(Date.now() - 10*24*3600*1000).toISOString(),
+    paidDate: new Date(Date.now() - 8*24*3600*1000).toISOString(),
+    status: 'PAID',
+    description: 'Frais de scolarité - Trimestre 1',
+  },
+  {
+    id: 'pay2',
+    studentId: '1',
+    amount: 50000,
+    dueDate: new Date(Date.now() + 5*24*3600*1000).toISOString(),
+    status: 'PENDING',
+    description: 'Frais de scolarité - Trimestre 2',
+  },
+  {
+    id: 'pay3',
+    studentId: '2',
+    amount: 50000,
+    dueDate: new Date(Date.now() - 15*24*3600*1000).toISOString(),
+    status: 'OVERDUE',
+    description: 'Frais de scolarité - Trimestre 1',
+  },
+  {
+    id: 'pay4',
+    studentId: '2',
+    amount: 50000,
+    dueDate: new Date(Date.now() + 10*24*3600*1000).toISOString(),
+    status: 'PENDING',
+    description: 'Frais de scolarité - Trimestre 2',
+  },
+]
+
+export function getPaymentsByStudent(studentId: string) {
+  return mockPayments.filter(p => p.studentId === studentId).sort((a,b) => new Date(b.dueDate).getTime() - new Date(a.dueDate).getTime())
+}
+
+export function getStudentFinancialStatus(studentId: string): 'OK' | 'OVERDUE' {
+  const payments = getPaymentsByStudent(studentId)
+  const hasOverdue = payments.some(p => p.status === 'OVERDUE')
+  return hasOverdue ? 'OVERDUE' : 'OK'
+}
