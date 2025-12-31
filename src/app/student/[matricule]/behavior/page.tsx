@@ -1,5 +1,6 @@
 'use client'
 
+import ParentHeader from '@/components/ParentHeader'
 import { useRouter } from 'next/navigation'
 import { getStudentByMatricule, getBehaviorsByStudent } from '@/lib/mockData'
 
@@ -23,7 +24,7 @@ export default function StudentBehaviorPage({ params }: { params: { matricule: s
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-50">
+    <div className="min-h-screen bg-gradient-to-br from-primary-light via-white to-blue-50">
       <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm border-b border-gray-200 backdrop-blur-sm bg-white/95">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between">
@@ -46,9 +47,9 @@ export default function StudentBehaviorPage({ params }: { params: { matricule: s
         </div>
       </header>
 
-      <div className="h-[73px]"></div>
+      <div className="h-20"></div>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
         <div className="mb-6">
           <button onClick={() => router.push(`/student/${matricule}`)} className="text-blue-600 hover:text-blue-700 flex items-center gap-2 font-medium">
             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
@@ -58,9 +59,9 @@ export default function StudentBehaviorPage({ params }: { params: { matricule: s
           </button>
         </div>
 
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Comportement</h1>
-          <p className="text-gray-600 mt-2">Classe {student.class} — {student.firstName} {student.lastName}</p>
+        <div className="mb-6 sm:mb-8">
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">Comportement</h1>
+          <p className="text-sm sm:text-base text-gray-600">Classe {student.class} — {student.firstName} {student.lastName}</p>
         </div>
 
         {/* Résumé */}
