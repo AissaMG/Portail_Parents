@@ -33,7 +33,7 @@ export default function ProgressPage({ params }: { params: { matricule: string }
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center">
+              <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
                 <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z" />
                 </svg>
@@ -58,7 +58,7 @@ export default function ProgressPage({ params }: { params: { matricule: string }
         <div className="mb-6">
           <button 
             onClick={() => router.push(`/student/${matricule}`)}
-            className="text-blue-600 hover:text-blue-700 flex items-center gap-2 font-medium"
+            className="text-primary hover:text-primary-dark flex items-center gap-2 font-medium"
           >
             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clipRule="evenodd" />
@@ -73,7 +73,7 @@ export default function ProgressPage({ params }: { params: { matricule: string }
         </div>
 
         {/* Chart Card */}
-        <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+        <div className="bg-white rounded-2xl sm:rounded-3xl shadow-lg hover:shadow-xl transition-shadow p-6 md:p-8">
           <h2 className="text-xl font-bold text-gray-900 mb-6">Évolution des résultats</h2>
           
           {/* Chart */}
@@ -153,13 +153,13 @@ export default function ProgressPage({ params }: { params: { matricule: string }
                       {data.moyenne?.toFixed(1).replace('.', ',')}
                     </p>
                     <div className="flex gap-1">
-                      <button className="w-8 h-8 bg-blue-600 hover:bg-blue-700 rounded-lg flex items-center justify-center transition-colors">
+                      <button className="w-8 h-8 bg-primary hover:bg-blue-700 rounded-lg flex items-center justify-center transition-colors">
                         <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
                           <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
                           <path fillRule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clipRule="evenodd" />
                         </svg>
                       </button>
-                      <button className="w-8 h-8 bg-blue-600 hover:bg-blue-700 rounded-lg flex items-center justify-center transition-colors">
+                      <button className="w-8 h-8 bg-primary hover:bg-blue-700 rounded-lg flex items-center justify-center transition-colors">
                         <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
                           <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" />
                         </svg>

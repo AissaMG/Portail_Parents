@@ -48,7 +48,7 @@ export default function ReportDetailPage({ params }: { params: { matricule: stri
 
   const getGradeColor = (grade: number) => {
     if (grade >= 15) return 'text-green-600'
-    if (grade >= 13) return 'text-blue-600'
+    if (grade >= 13) return 'text-primary'
     if (grade >= 10) return 'text-orange-600'
     return 'text-red-600'
   }
@@ -65,7 +65,7 @@ export default function ReportDetailPage({ params }: { params: { matricule: stri
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center">
+              <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
                 <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z" />
                 </svg>
@@ -74,7 +74,7 @@ export default function ReportDetailPage({ params }: { params: { matricule: stri
             </div>
             <button 
               onClick={handleDownload}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-semibold text-sm flex items-center gap-2 transition-all"
+              className="bg-primary hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-semibold text-sm flex items-center gap-2 transition-all"
             >
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clipRule="evenodd" />
@@ -94,7 +94,7 @@ export default function ReportDetailPage({ params }: { params: { matricule: stri
         <div className="mb-6">
           <button 
             onClick={() => router.push(`/student/${matricule}/reports`)}
-            className="text-blue-600 hover:text-blue-700 flex items-center gap-2 font-medium transition-colors"
+            className="text-primary hover:text-primary-dark flex items-center gap-2 font-medium transition-colors"
           >
             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clipRule="evenodd" />
@@ -106,7 +106,7 @@ export default function ReportDetailPage({ params }: { params: { matricule: stri
         {/* Bulletin Card */}
         <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
           {/* Header du bulletin - Design moderne */}
-          <div className="bg-gradient-to-r from-blue-600 to-blue-500 px-8 py-8 text-white">
+          <div className="bg-gradient-to-r from-primary to-primary-dark px-8 py-8 text-white">
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-4">
                 <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center">
@@ -159,7 +159,7 @@ export default function ReportDetailPage({ params }: { params: { matricule: stri
           <div className="mb-8">
             <h3 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-3">
               <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-                <svg className="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                <svg className="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
                   <path fillRule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clipRule="evenodd" />
                 </svg>

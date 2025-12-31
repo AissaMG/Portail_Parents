@@ -23,7 +23,7 @@ export default function ReportsPage({ params }: { params: { matricule: string } 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center">
+              <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
                 <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z" />
                 </svg>
@@ -48,7 +48,7 @@ export default function ReportsPage({ params }: { params: { matricule: string } 
         <div className="mb-6">
           <button 
             onClick={() => router.push(`/student/${matricule}`)}
-            className="text-blue-600 hover:text-blue-700 flex items-center gap-2 font-medium transition-colors"
+            className="text-primary hover:text-primary-dark flex items-center gap-2 font-medium transition-colors"
           >
             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clipRule="evenodd" />
@@ -78,7 +78,7 @@ export default function ReportsPage({ params }: { params: { matricule: string } 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {reportCards.map((report, index) => {
               const colors = [
-                { from: 'from-blue-500', to: 'to-blue-600', bg: 'bg-blue-50', text: 'text-blue-600' },
+                { from: 'from-blue-500', to: 'to-blue-600', bg: 'bg-blue-50', text: 'text-primary' },
                 { from: 'from-purple-500', to: 'to-purple-600', bg: 'bg-purple-50', text: 'text-purple-600' },
                 { from: 'from-teal-500', to: 'to-teal-600', bg: 'bg-teal-50', text: 'text-teal-600' }
               ];
