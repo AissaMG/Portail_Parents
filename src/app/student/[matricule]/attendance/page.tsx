@@ -26,7 +26,7 @@ export default function StudentAttendancePage({ params }: { params: { matricule:
   const tauxPresence = summary.total > 0 ? ((summary.present / summary.total) * 100).toFixed(1) : '0'
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary-light via-white to-blue-50">
+    <div className="min-h-screen bg-base-200">
       <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm border-b border-gray-200 backdrop-blur-sm bg-white/95">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between">
@@ -62,32 +62,32 @@ export default function StudentAttendancePage({ params }: { params: { matricule:
         </div>
 
         <div className="mb-6 sm:mb-8">
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">Présence & Assiduité</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold mb-2">📅 Présence & Assiduité</h1>
           <p className="text-sm sm:text-base text-gray-600">Classe {student.class} — {student.firstName} {student.lastName}</p>
         </div>
 
         {/* Résumé */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-          <div className="bg-white rounded-2xl sm:rounded-3xl shadow-lg p-4 border-l-4 border-blue-500">
+          <div className="card bg-base-100 shadow-xl p-4 border-l-4 border-blue-500">
             <div className="text-sm text-gray-500 mb-1">Taux de présence</div>
             <div className="text-2xl font-bold text-primary">{tauxPresence}%</div>
           </div>
-          <div className="bg-white rounded-2xl sm:rounded-3xl shadow-lg p-4 border-l-4 border-green-500">
+          <div className="card bg-base-100 shadow-xl p-4 border-l-4 border-green-500">
             <div className="text-sm text-gray-500 mb-1">Présent</div>
             <div className="text-2xl font-bold text-green-600">{summary.present}</div>
           </div>
-          <div className="bg-white rounded-2xl sm:rounded-3xl shadow-lg p-4 border-l-4 border-amber-500">
+          <div className="card bg-base-100 shadow-xl p-4 border-l-4 border-amber-500">
             <div className="text-sm text-gray-500 mb-1">Retards</div>
             <div className="text-2xl font-bold text-amber-600">{summary.retard}</div>
           </div>
-          <div className="bg-white rounded-2xl sm:rounded-3xl shadow-lg p-4 border-l-4 border-red-500">
+          <div className="card bg-base-100 shadow-xl p-4 border-l-4 border-red-500">
             <div className="text-sm text-gray-500 mb-1">Absences</div>
             <div className="text-2xl font-bold text-red-600">{summary.absent}</div>
           </div>
         </div>
 
         {/* Historique */}
-        <div className="bg-white rounded-2xl sm:rounded-3xl shadow-lg p-6">
+        <div className="card bg-base-100 shadow-xl p-6">
           <h2 className="text-xl font-bold text-gray-900 mb-4">Historique des présences</h2>
           {items.length === 0 ? (
             <div className="text-center py-12 text-gray-500">Aucune donnée de présence</div>
@@ -108,7 +108,7 @@ export default function StudentAttendancePage({ params }: { params: { matricule:
                         {a.reason && <div className="text-sm text-gray-600 mt-1">Raison: {a.reason}</div>}
                       </div>
                     </div>
-                    <span className={`px-3 py-1 rounded-full text-xs font-semibold ${tagCls}`}>{label}</span>
+                    <span className={`badge badge-lg font-semibold ${tagCls}`}>{label}</span>
                   </div>
                 )
               })}
