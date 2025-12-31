@@ -9,33 +9,37 @@ export default function StudentProfile({ params }: { params: { matricule: string
   const router = useRouter()
   const student = getStudentByMatricule(matricule)
 
-  if (!student) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-primary-light via-white to-blue-50 flex items-center justify-center p-4">
-        <div className="text-center bg-white rounded-3xl shadow-2xl p-8 sm:p-12 max-w-md">
-          <div className="w-20 h-20 mx-auto mb-6 bg-red-100 rounded-full flex items-center justify-center">
-            <svg className="w-10 h-10 text-danger" fill="currentColor" viewBox="0 0 20 20">
-              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
-            </svg>
-          </div>
-          <h1 className="text-2xl font-bold text-gray-900 mb-3">Élève non trouvé</h1>
-          <p className="text-gray-600 mb-6">Le matricule "{matricule}" n'existe pas dans notre système.</p>
-          <button 
-            onClick={() => router.push('/')}
-            className="w-full bg-gradient-to-r from-primary to-primary-dark text-white font-semibold py-3 px-6 rounded-xl hover:shadow-lg transition-all"
-          >
-            Retour à l'accueil
-          </button>
-        </div>
-      </div>
-    )
-  }
-
+  // Styles constants
   const cardClass = "card bg-gradient-to-br shadow-xl hover:shadow-2xl transition-all duration-300 h-[160px] sm:h-[180px]"
   const cardBodyClass = "card-body p-5 sm:p-6"
   const iconClass = "w-12 h-12 sm:w-14 sm:h-14 bg-base-100/20 backdrop-blur-sm rounded-xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform"
   const titleClass = "card-title text-xl sm:text-2xl text-base-100 mb-1"
   const descClass = "text-base-100/90 text-xs sm:text-sm flex-grow-0"
+
+  if (!student) {
+    return (
+      <div className="min-h-screen bg-base-200 flex items-center justify-center p-4">
+        <div className="card bg-base-100 shadow-2xl max-w-md">
+          <div className="card-body items-center text-center">
+            <div className="avatar placeholder mb-4">
+              <div className="bg-error text-error-content rounded-full w-20">
+                <svg className="w-10 h-10" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
+                </svg>
+              </div>
+            </div>
+            <h2 className="card-title">Élève non trouvé</h2>
+            <p>Le matricule "{matricule}" n'existe pas.</p>
+            <div className="card-actions">
+              <button onClick={() => router.push('/')} className="btn btn-primary">
+                Retour à l'accueil
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="min-h-screen bg-base-200">
