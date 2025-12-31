@@ -82,19 +82,20 @@ export default function StudentProfile({ params }: { params: { matricule: string
 
           {/* Bulletins */}
           <button onClick={() => router.push(`/student/${matricule}/reports`)} className={`${cardClass} bg-gradient-to-br from-warning to-warning-content group`}>
-            <div className="{cardBodyClass}">
+            <div className={cardBodyClass}>
               <div className={iconClass}>
-                <svg className="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M9 2a2 2 0 00-2 2v8a2 2 0 002 2h6a2 2 0 002-2V6.414A2 2 0 0016.414 5L14 2.586A2 2 0 0012.586 2H9z" /><path d="M3 8a2 2 0 012-2v10h8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z" /></svg>
+                <svg className="w-6 h-6 sm:w-7 sm:h-7 text-base-100" fill="currentColor" viewBox="0 0 20 20"><path d="M9 2a2 2 0 00-2 2v8a2 2 0 002 2h6a2 2 0 002-2V6.414A2 2 0 0016.414 5L14 2.586A2 2 0 0012.586 2H9z" /><path d="M3 8a2 2 0 012-2v10h8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z" /></svg>
               </div>
               <h3 className={titleClass}>Bulletins</h3>
               <p className={descClass}>Bulletins scolaires PDF</p>
+            </div>
           </button>
 
           {/* Devoirs */}
           <button onClick={() => router.push(`/student/${matricule}/homework`)} className={`${cardClass} bg-gradient-to-br from-secondary to-secondary-content group`}>
-            <div className="{cardBodyClass}">
+            <div className={cardBodyClass}>
               <div className={iconClass}>
-                <svg className="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M4 3a1 1 0 00-1 1v12a1 1 0 001.555.832l3.889-2.333 3.889 2.333A1 1 0 0013 16V4a1 1 0 00-1-1H4z"/></svg>
+                <svg className="w-6 h-6 sm:w-7 sm:h-7 text-base-100" fill="currentColor" viewBox="0 0 20 20"><path d="M4 3a1 1 0 00-1 1v12a1 1 0 001.555.832l3.889-2.333 3.889 2.333A1 1 0 0013 16V4a1 1 0 00-1-1H4z"/></svg>
               </div>
               <h3 className={titleClass}>Devoirs</h3>
               <p className={descClass}>Devoirs et échéances</p>
@@ -102,9 +103,9 @@ export default function StudentProfile({ params }: { params: { matricule: string
 
           {/* Annonces */}
           <button onClick={() => router.push(`/student/${matricule}/announcements`)} className={`${cardClass} bg-gradient-to-br from-accent to-accent-content group`}>
-            <div className="{cardBodyClass}">
+            <div className={cardBodyClass}>
               <div className={iconClass}>
-                <svg className="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M2 5a2 2 0 012-2h12a2 2 0 012 2v8a2 2 0 01-2 2H8l-4 3v-3H4a2 2 0 01-2-2V5z"/></svg>
+                <svg className="w-6 h-6 sm:w-7 sm:h-7 text-base-100" fill="currentColor" viewBox="0 0 20 20"><path d="M2 5a2 2 0 012-2h12a2 2 0 012 2v8a2 2 0 01-2 2H8l-4 3v-3H4a2 2 0 01-2-2V5z"/></svg>
               </div>
               <h3 className={titleClass}>Annonces</h3>
               <p className={descClass}>Infos et avis importants</p>
@@ -112,9 +113,9 @@ export default function StudentProfile({ params }: { params: { matricule: string
 
           {/* Présence */}
           <button onClick={() => router.push(`/student/${matricule}/attendance`)} className={`${cardClass} bg-gradient-to-br from-info to-info-content group`}>
-            <div className="{cardBodyClass}">
+            <div className={cardBodyClass}>
               <div className={iconClass}>
-                <svg className="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clipRule="evenodd" /></svg>
+                <svg className="w-6 h-6 sm:w-7 sm:h-7 text-base-100" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clipRule="evenodd" /></svg>
               </div>
               <h3 className={titleClass}>Présence</h3>
               <p className={descClass}>Assiduité et absences</p>
@@ -122,9 +123,9 @@ export default function StudentProfile({ params }: { params: { matricule: string
 
           {/* Comportement */}
           <button onClick={() => router.push(`/student/${matricule}/behavior`)} className={`${cardClass} bg-gradient-to-br from-error to-error-content group`}>
-            <div className="{cardBodyClass}">
+            <div className={cardBodyClass}>
               <div className={iconClass}>
-                <svg className="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" /></svg>
+                <svg className="w-6 h-6 sm:w-7 sm:h-7 text-base-100" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" /></svg>
               </div>
               <h3 className={titleClass}>Comportement</h3>
               <p className={descClass}>Suivi comportement</p>
@@ -132,9 +133,9 @@ export default function StudentProfile({ params }: { params: { matricule: string
 
           {/* Finances */}
           <button onClick={() => router.push(`/student/${matricule}/finance`)} className={`${cardClass} bg-gradient-to-br from-success to-success-content group`}>
-            <div className="{cardBodyClass}">
+            <div className={cardBodyClass}>
               <div className={iconClass}>
-                <svg className="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4z"/><path fillRule="evenodd" d="M18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z" clipRule="evenodd"/></svg>
+                <svg className="w-6 h-6 sm:w-7 sm:h-7 text-base-100" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4z"/><path fillRule="evenodd" d="M18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z" clipRule="evenodd"/></svg>
               </div>
               <h3 className={titleClass}>Finances</h3>
               <p className={descClass}>Paiements et situation</p>
@@ -144,7 +145,7 @@ export default function StudentProfile({ params }: { params: { matricule: string
           <button onClick={() => router.push(`/student/${matricule}/progress`)} className={`${cardClass} bg-gradient-to-br from-secondary to-secondary-content group sm:col-span-2`}>
             <div className="{cardBodyClass} flex-row items-center">
               <div className="w-12 h-12 sm:w-16 sm:h-16 bg-white/20 backdrop-blur-sm rounded-xl sm:rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform flex-shrink-0">
-                <svg className="w-6 h-6 sm:w-8 sm:h-8 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z" /></svg>
+                <svg className="w-6 h-6 sm:w-8 sm:h-8 text-base-100" fill="currentColor" viewBox="0 0 20 20"><path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z" /></svg>
               </div>
               <div className="flex-1">
                 <h3 className={titleClass}>Progression</h3>
