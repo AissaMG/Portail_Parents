@@ -103,6 +103,8 @@ export default function StudentProfile({ params }: { params: { matricule: string
               </div>
               <h3 className={titleClass}>Devoirs</h3>
               <p className={descClass}>Devoirs et échéances</p>
+                            </div>
+
           </button>
 
           {/* Annonces */}
@@ -113,6 +115,8 @@ export default function StudentProfile({ params }: { params: { matricule: string
               </div>
               <h3 className={titleClass}>Annonces</h3>
               <p className={descClass}>Infos et avis importants</p>
+            </div>
+
           </button>
 
           {/* Présence */}
@@ -123,6 +127,8 @@ export default function StudentProfile({ params }: { params: { matricule: string
               </div>
               <h3 className={titleClass}>Présence</h3>
               <p className={descClass}>Assiduité et absences</p>
+                            </div>
+
           </button>
 
           {/* Comportement */}
@@ -133,6 +139,8 @@ export default function StudentProfile({ params }: { params: { matricule: string
               </div>
               <h3 className={titleClass}>Comportement</h3>
               <p className={descClass}>Suivi comportement</p>
+                            </div>
+
           </button>
 
           {/* Finances */}
@@ -143,6 +151,8 @@ export default function StudentProfile({ params }: { params: { matricule: string
               </div>
               <h3 className={titleClass}>Finances</h3>
               <p className={descClass}>Paiements et situation</p>
+                            </div>
+
           </button>
 
           {/* Progression - Larger */}
@@ -155,6 +165,8 @@ export default function StudentProfile({ params }: { params: { matricule: string
                 <h3 className={titleClass}>Progression</h3>
                 <p className={descClass}>Graphiques d'évolution détaillés</p>
             </div>
+                          </div>
+
           </button>
         </div>
 
