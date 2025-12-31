@@ -88,8 +88,6 @@ export default function StudentProfile({ params }: { params: { matricule: string
               </div>
               <h3 className={titleClass}>Bulletins</h3>
               <p className={descClass}>Bulletins scolaires PDF</p>
-              <div className={linkClass}><span>Voir</span><svg className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" /></svg></div>
-            </div>
           </button>
 
           {/* Devoirs */}
@@ -100,8 +98,6 @@ export default function StudentProfile({ params }: { params: { matricule: string
               </div>
               <h3 className={titleClass}>Devoirs</h3>
               <p className={descClass}>Devoirs et échéances</p>
-              <div className={linkClass}><span>Voir</span><svg className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" /></svg></div>
-            </div>
           </button>
 
           {/* Annonces */}
@@ -112,8 +108,6 @@ export default function StudentProfile({ params }: { params: { matricule: string
               </div>
               <h3 className={titleClass}>Annonces</h3>
               <p className={descClass}>Infos et avis importants</p>
-              <div className={linkClass}><span>Voir</span><svg className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" /></svg></div>
-            </div>
           </button>
 
           {/* Présence */}
@@ -124,8 +118,6 @@ export default function StudentProfile({ params }: { params: { matricule: string
               </div>
               <h3 className={titleClass}>Présence</h3>
               <p className={descClass}>Assiduité et absences</p>
-              <div className={linkClass}><span>Voir</span><svg className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" /></svg></div>
-            </div>
           </button>
 
           {/* Comportement */}
@@ -136,8 +128,6 @@ export default function StudentProfile({ params }: { params: { matricule: string
               </div>
               <h3 className={titleClass}>Comportement</h3>
               <p className={descClass}>Suivi comportement</p>
-              <div className={linkClass}><span>Voir</span><svg className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" /></svg></div>
-            </div>
           </button>
 
           {/* Finances */}
@@ -148,8 +138,6 @@ export default function StudentProfile({ params }: { params: { matricule: string
               </div>
               <h3 className={titleClass}>Finances</h3>
               <p className={descClass}>Paiements et situation</p>
-              <div className={linkClass}><span>Voir</span><svg className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" /></svg></div>
-            </div>
           </button>
 
           {/* Progression - Larger */}
@@ -161,8 +149,6 @@ export default function StudentProfile({ params }: { params: { matricule: string
               <div className="flex-1">
                 <h3 className={titleClass}>Progression</h3>
                 <p className={descClass}>Graphiques d'évolution détaillés</p>
-                <div className={linkClass}><span>Voir</span><svg className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" /></svg></div>
-              </div>
             </div>
           </button>
         </div>
