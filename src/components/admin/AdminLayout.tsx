@@ -3,26 +3,29 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import AdminSidebar from './AdminSidebar'
+import { logout, getAuthUser } from '@/lib/auth'
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter()
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+  const authUser = getAuthUser()
 
   const handleLogout = () => {
-    localStorage.removeItem('adminAuth')
-    router.push('/')
+    logout()
+    router.push('/login')
   }
 
   return (
-    <div className="flex h-screen overflow-hidden bg-gray-50">
+    <div className="flex h-screen overflow-hidden bg-gradient-to-br from-gray-50 via-blue-50/20 to-indigo-50/20">
       <AdminSidebar isOpen={isSidebarOpen} setIsOpen={setIsSidebarOpen} />
+
       <main className="flex-1 flex flex-col overflow-hidden lg:ml-0">
-        {/* Header Fixe */}
-        <div className="flex-shrink-0 bg-white border-b border-gray-200 px-4 sm:px-8 py-4 flex justify-between items-center shadow-sm z-30">
+        {/* Header moderne */}
+        <div className="flex-shrink-0 bg-white/80 backdrop-blur-xl border-b border-gray-200/50 px-4 sm:px-8 py-4 flex justify-between items-center shadow-sm z-30">
           {/* Bouton Menu Mobile */}
           <button
             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-            className="lg:hidden w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-xl flex items-center justify-center text-gray-700 transition-colors"
+            className="lg:hidden w-11 h-11 bg-gradient-to-br from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 rounded-xl flex items-center justify-center text-white transition-all shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-95"
           >
             <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
               {isSidebarOpen ? (
@@ -32,13 +35,28 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               )}
             </svg>
           </button>
-          
-          <div className="flex-1 flex justify-end">
+
+          {/* Info utilisateur et actions */}
+          <div className="flex-1 flex items-center justify-end gap-4">
+            {/* Info utilisateur (desktop) */}
+            <div className="hidden sm:flex items-center gap-3 px-4 py-2 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl border border-blue-100">
+              <div className="w-9 h-9 bg-gradient-to-br from-blue-500 to-indigo-500 rounded-lg flex items-center justify-center">
+                <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
+                </svg>
+              </div>
+              <div className="flex flex-col">
+                <span className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Connecté</span>
+                <span className="text-sm font-bold text-gray-900">{authUser?.role === 'admin' ? 'Administrateur' : authUser?.matricule}</span>
+              </div>
+            </div>
+
+            {/* Bouton déconnexion */}
             <button
               onClick={handleLogout}
-              className="flex items-center gap-2 text-gray-600 hover:text-red-600 font-medium transition-colors"
+              className="group flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white font-semibold rounded-xl transition-all shadow-md hover:shadow-lg transform hover:scale-105 active:scale-95"
             >
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <svg className="w-5 h-5 group-hover:rotate-12 transition-transform" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 102 0V4a1 1 0 00-1-1zm10.293 9.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L14.586 9H7a1 1 0 100 2h7.586l-1.293 1.293z" clipRule="evenodd" />
               </svg>
               <span className="hidden sm:inline">Déconnexion</span>

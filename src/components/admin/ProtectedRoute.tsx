@@ -2,24 +2,43 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { getAuthUser, isAuthenticated, UserRole } from '@/lib/auth'
 
-export default function ProtectedRoute({ children }: { children: React.ReactNode }) {
+interface ProtectedRouteProps {
+  children: React.ReactNode
+  allowedRoles?: UserRole[]
+}
+
+export default function ProtectedRoute({ children, allowedRoles }: ProtectedRouteProps) {
   const router = useRouter()
-  const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
-    // Vérifier l'authentification
-    const adminAuth = localStorage.getItem('adminAuth')
+    // Check authentication
+    if (!isAuthenticated()) {
+      router.push('/login')
+      return
+    }
+
+    const user = getAuthUser()
     
-    if (adminAuth === 'true') {
-      setIsAuthenticated(true)
-    } else {
-      router.push('/admin/login')
+    // Check role-based access
+    if (allowedRoles && allowedRoles.length > 0) {
+      if (!user || !allowedRoles.includes(user.role)) {
+        // Redirect to appropriate page based on role
+        if (user?.role === 'admin') {
+          router.push('/admin/dashboard')
+        } else if (user?.role === 'parent') {
+          router.push(`/admin/students/${user.matricule}`)
+        } else {
+          router.push('/login')
+        }
+        return
+      }
     }
     
     setIsLoading(false)
-  }, [router])
+  }, [router, allowedRoles])
 
   if (isLoading) {
     return (
@@ -30,10 +49,6 @@ export default function ProtectedRoute({ children }: { children: React.ReactNode
         </div>
       </div>
     )
-  }
-
-  if (!isAuthenticated) {
-    return null
   }
 
   return <>{children}</>
